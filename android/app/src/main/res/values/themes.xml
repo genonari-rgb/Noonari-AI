@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.NoonariAI" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/noonari_bg_dark</item>
+        <item name="android:statusBarColor">@color/noonari_bg_dark</item>
+        <item name="android:navigationBarColor">@color/noonari_bg_dark</item>
+    </style>
+</resources>

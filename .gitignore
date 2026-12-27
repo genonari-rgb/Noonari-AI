@@ -1,0 +1,26 @@
+# Secrets — NEVER commit real keys or signing keystores!
+.env
+.env.local
+*.jks
+*.keystore
+signing.properties
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Android / Gradle build outputs
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

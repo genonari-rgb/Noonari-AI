@@ -1,69 +1,2428 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101827">
-<meta name="description" content="Noonari AI — helpful AI tools for everyone.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220" id="metaThemeColor">
+<meta name="description" content="Noonari AI — Har Insaan Ke Liye AI. Helpful AI chat for Urdu, Roman Urdu, Saraiki, and English.">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Noonari AI</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Noonari AI — Har Insaan Ke Liye AI</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#111c2e;--panel2:#17243a;--text:#edf3ff;--muted:#9aabc4;--accent:#63d6b1;--line:#263750;--user:#174c4b}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#152b3d 0,#0b1220 52%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100dvh}
-.app{max-width:850px;margin:auto;min-height:100dvh;display:flex;flex-direction:column;padding:0 14px env(safe-area-inset-bottom)}
-header{position:sticky;top:0;z-index:2;background:#0b1220ed;backdrop-filter:blur(14px);padding:14px 2px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
-.logo{height:44px;width:44px;border-radius:15px;background:linear-gradient(145deg,#64e2bd,#168b80);display:grid;place-items:center;color:#08231f;font-size:25px;font-weight:900;box-shadow:0 8px 28px #30c6a333}
-.brand{flex:1}.brand h1{font-size:18px;margin:0;letter-spacing:.2px}.brand p{font-size:11px;color:var(--muted);margin:2px 0 0}.pill{font-size:10px;border:1px solid #2d7868;color:#9af2d8;padding:5px 8px;border-radius:20px}
-main{flex:1;padding:20px 0 14px}.welcome{padding:20px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(140deg,#14263a,#101a2a);margin-bottom:16px}
-.welcome h2{font-size:24px;line-height:1.2;margin:0 0 8px}.welcome p{color:var(--muted);margin:0;line-height:1.55}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.chip{border:1px solid #34516a;background:#17283d;color:#d9e9f7;padding:9px 12px;border-radius:20px;font-size:12px}
-.chat{display:flex;flex-direction:column;gap:12px;padding-bottom:12px}.msg{max-width:88%;padding:12px 14px;border-radius:17px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.bot{align-self:flex-start;background:var(--panel2);border:1px solid var(--line);border-bottom-left-radius:5px}.user{align-self:flex-end;background:var(--user);border:1px solid #28716b;border-bottom-right-radius:5px}.meta{display:block;font-size:10px;color:var(--muted);margin-bottom:4px}
-.composer{position:sticky;bottom:0;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#0b1220 18%)}.composebox{display:flex;gap:8px;background:var(--panel);border:1px solid #34465f;border-radius:18px;padding:7px;align-items:flex-end}
-textarea{flex:1;resize:none;border:0;outline:0;background:transparent;color:var(--text);font:inherit;padding:9px 7px;max-height:130px;min-height:42px}button{border:0;cursor:pointer;font:inherit}.send{height:42px;width:46px;border-radius:13px;background:var(--accent);color:#06231d;font-size:19px;font-weight:800}.send:disabled{opacity:.45}
-.tools{display:flex;justify-content:space-between;align-items:center;padding:8px 3px 0;color:var(--muted);font-size:11px}.textbtn{background:none;color:var(--muted);padding:5px}.notice{font-size:11px;color:#d6bb7c;line-height:1.45;margin-top:10px}
-footer{text-align:center;color:#70839f;font-size:10px;padding:4px 0 12px}
-.modal{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;justify-content:center;z-index:5}.modal.open{display:flex}.sheet{background:#111c2e;border:1px solid var(--line);border-radius:22px 22px 0 0;padding:20px;width:min(100%,600px);max-height:85dvh;overflow:auto}.sheet h3{margin:0 0 14px}.sheet p{color:var(--muted);line-height:1.5;font-size:13px}.sheet button{background:#20334c;color:var(--text);border:1px solid #38516e;padding:10px 13px;border-radius:12px;margin:5px 5px 0 0}
-@media(min-width:650px){.app{padding-left:24px;padding-right:24px}.welcome{padding:26px}.welcome h2{font-size:29px}}
+:root {
+  color-scheme: dark;
+  --bg: #0b1220;
+  --bg-grad: radial-gradient(ellipse at top, #152b3d 0%, #0b1220 58%);
+  --header-bg: rgba(11, 18, 32, 0.94);
+  --panel: #111c2e;
+  --panel2: #17243a;
+  --panel3: #1e2f4a;
+  --text: #edf3ff;
+  --muted: #9aabc4;
+  --accent: #63d6b1;
+  --accent-strong: #168b80;
+  --accent-text: #06231d;
+  --line: #263750;
+  --user: #154d4a;
+  --user-border: #2a7f78;
+  --warn-bg: rgba(214, 187, 124, 0.12);
+  --warn-text: #e6cb8a;
+  --danger: #ff7a84;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --code-bg: #09101c;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-urdu: "Noto Nastaliq Urdu", "Noto Naskh Arabic", "Jameel Noori Nastaleeq", "Droid Arabic Naskh", "Segoe UI", Tahoma, sans-serif;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f7fa;
+  --bg-grad: radial-gradient(ellipse at top, #dcf4ee 0%, #f3f7fa 55%);
+  --header-bg: rgba(243, 247, 250, 0.95);
+  --panel: #ffffff;
+  --panel2: #ffffff;
+  --panel3: #eaf2f7;
+  --text: #102030;
+  --muted: #52667a;
+  --accent: #138a7a;
+  --accent-strong: #0d6c61;
+  --accent-text: #ffffff;
+  --line: #d4e0ea;
+  --user: #d7f3ec;
+  --user-border: #7ecab8;
+  --warn-bg: rgba(180, 128, 22, 0.1);
+  --warn-text: #7d570b;
+  --danger: #c63845;
+  --shadow: 0 8px 24px rgba(16, 32, 48, 0.08);
+  --code-bg: #101c2c;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+}
+body {
+  background: var(--bg-grad);
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+body.rtl-ui {
+  font-family: var(--font-urdu);
+}
+.rtl-text {
+  direction: rtl;
+  text-align: right;
+  font-family: var(--font-urdu);
+  line-height: 1.95;
+  font-size: 16px;
+}
+.ltr-text {
+  direction: ltr;
+  text-align: left;
+  font-family: var(--font-sans);
+}
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.app {
+  max-width: 860px;
+  margin: 0 auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 12px;
+}
+
+/* Header */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 2px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+@supports (backdrop-filter: blur(12px)) {
+  header { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+}
+.iconbtn {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-size: 17px;
+  flex-shrink: 0;
+}
+.iconbtn:active { transform: scale(0.95); }
+.logo {
+  height: 38px;
+  width: 38px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #64e2bd, #168b80);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #06231d;
+  font-size: 21px;
+  font-weight: 900;
+  box-shadow: 0 6px 18px rgba(48, 198, 163, 0.25);
+  flex-shrink: 0;
+}
+.brand {
+  flex: 1;
+  min-width: 0;
+}
+.brand h1 {
+  font-size: 16px;
+  line-height: 1.2;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.brand p {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 1px 0 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f0b429;
+  display: inline-block;
+  margin-right: 4px;
+}
+.status-dot.ok { background: #3ad29f; }
+.status-dot.err { background: #ff7a84; }
+
+/* Language bar */
+.langbar {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 8px 2px 4px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.langbar::-webkit-scrollbar { display: none; }
+.langpill {
+  white-space: nowrap;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.langpill.active {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
+/* Main */
+main {
+  flex: 1;
+  padding: 10px 0 12px;
+  display: flex;
+  flex-direction: column;
+}
+.welcome {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  margin-bottom: 12px;
+}
+.welcome h2 {
+  font-size: 22px;
+  line-height: 1.3;
+  margin: 0 0 6px;
+}
+.welcome p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 14px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.chip {
+  border: 1px solid var(--line);
+  background: var(--panel3);
+  color: var(--text);
+  padding: 9px 12px;
+  border-radius: 18px;
+  font-size: 12.5px;
+  text-align: left;
+}
+.chip:active { transform: scale(0.97); }
+.feature-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+.fbadge {
+  font-size: 11px;
+  color: var(--muted);
+  background: var(--panel3);
+  padding: 4px 9px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+.notice {
+  font-size: 12px;
+  color: var(--warn-text);
+  background: var(--warn-bg);
+  border: 1px solid rgba(214, 187, 124, 0.25);
+  border-radius: 12px;
+  padding: 9px 11px;
+  line-height: 1.45;
+  margin-top: 12px;
+}
+.notice-actions {
+  margin-top: 8px;
+}
+.small-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+/* Chat messages */
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 10px;
+}
+.msg {
+  max-width: 90%;
+  padding: 11px 13px;
+  border-radius: 17px;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+.msg.bot {
+  align-self: flex-start;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-bottom-left-radius: 5px;
+}
+.msg.user {
+  align-self: flex-end;
+  background: var(--user);
+  border: 1px solid var(--user-border);
+  border-bottom-right-radius: 5px;
+}
+.msg-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 4px;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.msg-body {
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+.msg-body p { margin: 0 0 8px; }
+.msg-body p:last-child { margin-bottom: 0; }
+.msg-body ul, .msg-body ol { margin: 4px 0 8px; padding-left: 20px; }
+.msg-body .rtl-text ul, .msg-body .rtl-text ol { padding-left: 0; padding-right: 20px; }
+.msg-body h3, .msg-body h4 { margin: 8px 0 4px; font-size: 15px; }
+.msg-body code {
+  background: var(--panel3);
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+}
+.code-wrap {
+  position: relative;
+  margin: 8px 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--code-bg);
+  color: #e6eefc;
+  direction: ltr;
+  text-align: left;
+}
+.code-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 5px 10px;
+  font-size: 11px;
+  color: #b7c8e0;
+}
+.code-wrap pre {
+  margin: 0;
+  padding: 10px;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.5px;
+  line-height: 1.45;
+  white-space: pre;
+}
+.att-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  background: rgba(99, 214, 177, 0.14);
+  border: 1px solid var(--accent);
+  color: var(--text);
+  padding: 4px 8px;
+  border-radius: 9px;
+  margin-bottom: 6px;
+}
+.msg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+.actbtn {
+  font-size: 11.5px;
+  color: var(--muted);
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--panel3);
+}
+.actbtn:active { color: var(--accent); }
+.typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.dot-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 1.2s infinite ease-in-out;
+}
+.dot-pulse:nth-child(2) { animation-delay: 0.2s; }
+.dot-pulse:nth-child(3) { animation-delay: 0.4s; }
+@keyframes pulse {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+/* Composer */
+.composer {
+  position: sticky;
+  bottom: 0;
+  z-index: 8;
+  padding: 8px 0 12px;
+  padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(rgba(0,0,0,0), var(--bg) 20%);
+}
+.att-preview {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--panel);
+  border: 1px solid var(--accent);
+  border-radius: 14px;
+  padding: 8px 10px;
+  margin-bottom: 7px;
+}
+.att-preview.show { display: flex; }
+.att-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+}
+.att-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+}
+.att-quick {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.att-quick button {
+  white-space: nowrap;
+  font-size: 11px;
+  background: var(--panel3);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 4px 9px;
+}
+.composebox {
+  display: flex;
+  gap: 6px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 6px;
+  align-items: flex-end;
+  box-shadow: var(--shadow);
+}
+.composebox:focus-within {
+  border-color: var(--accent);
+}
+.cbtn {
+  height: 40px;
+  width: 38px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: var(--text);
+  background: var(--panel3);
+  flex-shrink: 0;
+}
+.cbtn.listening {
+  background: #d94352;
+  color: #fff;
+  animation: pulse 1s infinite;
+}
+textarea {
+  flex: 1;
+  min-width: 0;
+  resize: none;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  padding: 9px 6px;
+  max-height: 130px;
+  min-height: 40px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+textarea.rtl-input {
+  direction: rtl;
+  text-align: right;
+  font-family: var(--font-urdu);
+}
+.send {
+  height: 40px;
+  width: 44px;
+  border-radius: 13px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-size: 18px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 4px 0;
+  color: var(--muted);
+  font-size: 11px;
+  gap: 8px;
+}
+.textbtn {
+  background: none;
+  color: var(--muted);
+  padding: 3px 6px;
+  font-size: 11.5px;
+}
+.textbtn.accent { color: var(--accent); font-weight: 600; }
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 10.5px;
+  padding: 0 0 10px;
+  opacity: 0.8;
+}
+
+/* History Drawer */
+.drawer-backdrop {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 30;
+  display: none;
+}
+.drawer-backdrop.open { display: block; }
+.drawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 84%;
+  max-width: 320px;
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+  z-index: 31;
+  transform: translateX(-104%);
+  transition: transform 0.22s ease;
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  box-shadow: var(--shadow);
+}
+.drawer.open { transform: translateX(0); }
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.drawer-head h3 { margin: 0; font-size: 17px; }
+.new-chat-btn {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.search-input {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel3);
+  margin-bottom: 10px;
+  outline: 0;
+  font-size: 13.5px;
+}
+.history-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.hist-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+}
+.hist-item.active {
+  border-color: var(--accent);
+  background: var(--panel3);
+}
+.hist-title {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  overflow: hidden;
+}
+.hist-title strong {
+  display: block;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hist-title small {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.hist-del {
+  color: var(--muted);
+  padding: 4px 6px;
+  font-size: 14px;
+}
+.drawer-foot {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  margin-top: 8px;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Modal / Settings Sheet */
+.modal {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 40;
+}
+.modal.open { display: flex; }
+.sheet {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 22px 22px 0 0;
+  padding: 18px;
+  width: 100%;
+  max-width: 600px;
+  max-height: 88vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow);
+}
+.sheet h3 { margin: 0 0 12px; font-size: 18px; }
+.field { margin-bottom: 12px; }
+.field label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: var(--text);
+}
+.field small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+.field input[type="text"],
+.field input[type="url"],
+.field input[type="password"],
+.field select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--panel3);
+  outline: 0;
+  font-size: 14px;
+}
+.seg {
+  display: flex;
+  gap: 6px;
+}
+.seg button {
+  flex: 1;
+  padding: 9px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel3);
+  font-size: 12.5px;
+}
+.seg button.active {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 13.5px;
+}
+.sheet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-text);
+  padding: 10px 15px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 13.5px;
+}
+.btn-secondary {
+  background: var(--panel3);
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13.5px;
+}
+.health-box {
+  font-size: 12px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel3);
+  margin-top: 8px;
+  line-height: 1.5;
+  display: none;
+}
+.health-box.show { display: block; }
+
+/* Voice Chat Fullscreen Overlay */
+.voice-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: var(--bg-grad);
+  z-index: 50;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 20px 36px;
+  text-align: center;
+}
+.voice-overlay.open { display: flex; }
+.voice-orb-wrap {
+  position: relative;
+  width: 170px;
+  height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.voice-ring {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  opacity: 0.25;
+}
+.voice-overlay.active .voice-ring {
+  animation: ripple 1.8s infinite ease-out;
+}
+.voice-overlay.active .voice-ring.r2 { animation-delay: 0.6s; }
+@keyframes ripple {
+  0% { transform: scale(0.85); opacity: 0.7; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+.voice-orb {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #64e2bd, #168b80);
+  color: #06231d;
+  font-size: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 34px rgba(48, 198, 163, 0.4);
+  z-index: 2;
+}
+.voice-state {
+  font-size: 18px;
+  font-weight: 700;
+  margin-top: 12px;
+}
+.voice-transcript {
+  max-width: 480px;
+  min-height: 60px;
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.5;
+  padding: 0 10px;
+}
+.voice-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.toast {
+  position: fixed;
+  bottom: 84px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #102030;
+  color: #fff;
+  padding: 9px 15px;
+  border-radius: 20px;
+  font-size: 12.5px;
+  z-index: 60;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+}
+.toast.show { opacity: 1; }
+
+@media (min-width: 650px) {
+  .app { padding: 0 20px; }
+  .welcome { padding: 24px; }
+  .welcome h2 { font-size: 27px; }
+}
 </style>
 </head>
 <body>
 <div class="app">
-<header><div class="logo">N</div><div class="brand"><h1>Noonari AI</h1><p>Har insaan ke liye AI</p></div><span class="pill">ONLINE READY</span><button class="textbtn" id="settings" aria-label="Settings">⚙</button></header>
-<main>
-<section class="welcome" id="welcome"><h2>Assalam-o-Alaikum! 👋</h2><p>Main Noonari hoon. Aap sawal pooch sakte hain, ideas bana sakte hain aur apne kaam ko steps mein plan kar sakte hain.</p><div class="chips"><button class="chip" data-prompt="Mujhe English seekhne ka 30 din ka plan bana do.">📘 English seekhein</button><button class="chip" data-prompt="Mere liye job dhoondhne aur CV banane ka plan banao.">💼 Job & CV</button><button class="chip" data-prompt="Is mushkil kaam ko asaan steps mein divide karo: ">🧠 Heavy task</button><button class="chip" data-prompt="Mujhe ek chhota business shuru karne ka low-budget plan do.">💡 Business idea</button></div><div class="notice">Note: Online AI: server par free-tier API key configure hone par real jawab milenge. Free quotas aur availability provider ke control mein hain.</div></section>
-<section class="chat" id="chat" aria-live="polite"></section>
-</main>
-<div class="composer"><div class="composebox"><textarea id="prompt" rows="1" placeholder="Yahan apna sawal likhein..." aria-label="Message"></textarea><button class="send" id="send" aria-label="Send">➤</button></div><div class="tools"><span>Enter = send · Shift+Enter = new line</span><button class="textbtn" id="clear">Chat clear karein</button></div></div>
-<footer>Noonari AI · Community-first project · Demo build 1.0</footer>
+  <header>
+    <button class="iconbtn" id="historyBtn" aria-label="Chat history" title="Chats">☰</button>
+    <div class="logo">N</div>
+    <div class="brand">
+      <h1 id="appTitle">Noonari AI</h1>
+      <p id="appTagline"><span class="status-dot" id="statusDot"></span>Har Insaan Ke Liye AI</p>
+    </div>
+    <div class="header-actions">
+      <button class="iconbtn" id="voiceChatBtn" aria-label="Voice chat" title="Voice Chat">🎧</button>
+      <button class="iconbtn" id="themeBtn" aria-label="Toggle theme" title="Theme">☀</button>
+      <button class="iconbtn" id="settingsBtn" aria-label="Settings" title="Settings">⚙</button>
+    </div>
+  </header>
+
+  <nav class="langbar" id="langBar" aria-label="Language selector">
+    <button class="langpill active" data-lang="roman-ur">Roman Urdu</button>
+    <button class="langpill" data-lang="ur">اردو</button>
+    <button class="langpill" data-lang="skr">سرائیکی</button>
+    <button class="langpill" data-lang="en">English</button>
+  </nav>
+
+  <main>
+    <section class="welcome" id="welcome">
+      <h2 id="welcomeTitle">Assalam-o-Alaikum! 👋</h2>
+      <p id="welcomeDesc">Main Noonari AI hoon — Har Insaan Ke Liye AI. Urdu, Roman Urdu, Saraiki ya English mein sawal poochein, awaz mein baat karein, ya PDF aur documents samjhein.</p>
+      <div class="chips" id="promptChips"></div>
+      <div class="feature-row">
+        <span class="fbadge">🤖 Gemini AI</span>
+        <span class="fbadge">🎙 Voice Chat</span>
+        <span class="fbadge">📄 PDF &amp; Docs</span>
+        <span class="fbadge">💬 4 Languages</span>
+        <span class="fbadge">🌙 Dark / Light</span>
+      </div>
+      <div class="notice" id="setupNotice">
+        <span id="setupNoticeText">Secure backend: API keys server par rakhi jati hain, phone app ke andar kabhi nahi.</span>
+        <div class="notice-actions" id="setupNoticeAction" style="display:none">
+          <button class="small-btn" id="openServerSetupBtn">Backend URL set karein</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="chat" id="chat" aria-live="polite"></section>
+  </main>
+
+  <div class="composer">
+    <div class="att-preview" id="attPreview">
+      <div class="att-top">
+        <span class="att-name" id="attName"></span>
+        <button class="textbtn" id="attRemove" aria-label="Remove file">✕</button>
+      </div>
+      <div class="att-quick" id="attQuick"></div>
+    </div>
+
+    <div class="composebox">
+      <button class="cbtn" id="attachBtn" aria-label="Attach PDF or document" title="Attach file">📎</button>
+      <input type="file" id="fileInput" style="display:none" accept=".pdf,.txt,.md,.csv,.json,.html,image/jpeg,image/png,image/webp">
+      <textarea id="prompt" rows="1" placeholder="Yahan apna sawal likhein..." aria-label="Message"></textarea>
+      <button class="cbtn" id="micBtn" aria-label="Voice input" title="Voice input">🎙</button>
+      <button class="send" id="sendBtn" aria-label="Send">➤</button>
+    </div>
+
+    <div class="tools">
+      <span id="composerHint">Mic se bolein · 📎 PDF/Docs</span>
+      <div>
+        <button class="textbtn accent" id="newChatInline">+ New chat</button>
+        <button class="textbtn" id="clearBtn">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>Noonari AI · Har Insaan Ke Liye AI · v2.0</footer>
 </div>
-<div class="modal" id="modal"><div class="sheet"><h3>Noonari settings</h3><p><b>Language:</b> Filhaal Roman Urdu aur English interface. AI model connect hone ke baad language support barhaya ja sakta hai.</p><p><b>Privacy:</b> Chat history isi device ke browser mein save hoti hai. Shared/public phone par chat clear kar dein.</p><p><b>AI status:</b> Server par Gemini, Groq ya OpenRouter ki key configure honi chahiye. App mein API key enter na karein.</p><button id="close">Band karein</button><button id="install" style="display:none">Install app</button></div></div>
+
+<!-- History Drawer -->
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="drawer" aria-label="Chat history">
+  <div class="drawer-head">
+    <h3 id="drawerTitle">Chat History</h3>
+    <button class="iconbtn" id="drawerCloseBtn" aria-label="Close">✕</button>
+  </div>
+  <button class="new-chat-btn" id="newChatBtn">+ New Chat</button>
+  <input class="search-input" id="historySearch" type="text" placeholder="Chats dhoondhein...">
+  <div class="history-list" id="historyList"></div>
+  <div class="drawer-foot">
+    <button class="textbtn" id="exportChatBtn">↗ Share / Export</button>
+    <button class="textbtn" id="clearAllBtn" style="color:var(--danger)">Sab delete</button>
+  </div>
+</aside>
+
+<!-- Settings Modal -->
+<div class="modal" id="modal">
+  <div class="sheet">
+    <h3 id="settingsTitle">Noonari Settings</h3>
+
+    <div class="field">
+      <label id="lblTheme">Theme</label>
+      <div class="seg" id="themeSeg">
+        <button data-theme-val="dark">🌙 Dark</button>
+        <button data-theme-val="light">☀ Light</button>
+        <button data-theme-val="system">📱 Auto</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label id="lblLang">Language / Zaban</label>
+      <select id="langSelect">
+        <option value="roman-ur">Roman Urdu</option>
+        <option value="ur">اردو (Urdu)</option>
+        <option value="skr">سرائیکی (Saraiki)</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label id="lblServer">Backend Server URL (HTTPS)</label>
+      <input type="url" id="serverUrlInput" placeholder="https://your-noonari-server.onrender.com">
+      <small id="lblServerHelp">Web par khali chhor dein (same server). Android APK mein apna deployed backend URL dalein. Provider API key (Gemini/Groq) kabhi app mein enter na karein.</small>
+      <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn-secondary" id="testServerBtn">Test Connection</button>
+      </div>
+      <div class="health-box" id="healthBox"></div>
+    </div>
+
+    <div class="field">
+      <label id="lblToken">Optional Server Access Token</label>
+      <input type="password" id="accessTokenInput" placeholder="Khali chhor dein agar server par set nahi">
+      <small>Sirf agar aap ne server par APP_ACCESS_TOKEN lagaya ho. Yeh Gemini API key nahi hai.</small>
+    </div>
+
+    <div class="switch-row">
+      <span id="lblAutoSpeak">Auto-speak AI replies</span>
+      <input type="checkbox" id="autoSpeakToggle">
+    </div>
+
+    <div class="field">
+      <label id="lblSpeechRate">Voice Speed: <span id="speechRateVal">1.0x</span></label>
+      <input type="range" id="speechRateInput" min="0.7" max="1.4" step="0.1" value="1.0" style="width:100%">
+    </div>
+
+    <div class="sheet-actions">
+      <button class="btn-primary" id="saveSettingsBtn">Save Settings</button>
+      <button class="btn-secondary" id="installBtn" style="display:none">Install App</button>
+      <button class="btn-secondary" id="closeModalBtn">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Hands-free Voice Chat Overlay -->
+<div class="voice-overlay" id="voiceOverlay">
+  <div style="width:100%;display:flex;justify-content:space-between;align-items:center">
+    <strong style="font-size:17px">Noonari Voice Chat</strong>
+    <button class="iconbtn" id="voiceCloseBtn" aria-label="Close voice chat">✕</button>
+  </div>
+
+  <div>
+    <div class="voice-orb-wrap" style="margin:0 auto">
+      <div class="voice-ring"></div>
+      <div class="voice-ring r2"></div>
+      <button class="voice-orb" id="voiceOrbBtn" aria-label="Tap to speak">🎙</button>
+    </div>
+    <div class="voice-state" id="voiceState">Tap mic to speak</div>
+  </div>
+
+  <div class="voice-transcript" id="voiceTranscript">Aap Urdu, Roman Urdu, Saraiki ya English mein baat kar sakte hain.</div>
+
+  <div class="voice-controls">
+    <button class="btn-secondary" id="voiceAutoToggle">Auto-listen: ON</button>
+    <button class="btn-secondary" id="voiceStopSpeakBtn">Stop Voice</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
 <script>
-const $=id=>document.getElementById(id), chat=$('chat'), input=$('prompt');let deferredInstall=null;
-const KEY='noonari_chat_v1';
-function safeLoad(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}}
-let history=safeLoad();
-function save(){try{localStorage.setItem(KEY,JSON.stringify(history.slice(-80)))}catch{}}
-function add(role,text,store=true){const node=document.createElement('div');node.className='msg '+(role==='user'?'user':'bot');const label=document.createElement('span');label.className='meta';label.textContent=role==='user'?'Aap':'Noonari';node.append(label,document.createTextNode(text));chat.append(node);if(store){history.push({role,text});save()}window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})}
-async function askOnline(q){
-  const messages=history.filter(m=>m.role==='user'||m.role==='assistant').slice(-12).map(m=>({role:m.role==='bot'?'assistant':'user',content:m.text}));
-  // Include the current user prompt (history already contains it).
-  const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages})});
-  let data={};try{data=await response.json()}catch{}
-  if(!response.ok)throw new Error(data.error||`Server error (${response.status})`);
-  if(!data.reply)throw new Error('AI se jawab nahi mila. Dobara koshish karein.');
-  return data.reply;
-}
-async function send(){const q=input.value.trim();if(!q)return;$('welcome').style.display='none';add('user',q);input.value='';input.style.height='auto';$('send').disabled=true;
-  const wait=document.createElement('div');wait.className='msg bot';wait.id='typing';wait.textContent='Noonari soch raha hai…';chat.append(wait);
-  try{const answer=await askOnline(q);wait.remove();add('bot',answer)}
-  catch(err){wait.remove();add('bot','Maazrat! Abhi AI service available nahi. '+err.message+'\\n\\nServer admin se API key aur free quota check karwayein. Aapki chat history isi device par save hai.')}
-  finally{$('send').disabled=false}
-}
-$('send').addEventListener('click',send);input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,130)+'px'});
-document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>{input.value=b.dataset.prompt;input.focus()}));
-$('clear').onclick=()=>{if(confirm('Kya aap is device se Noonari chat history clear karna chahte hain?')){history=[];save();chat.innerHTML='';$('welcome').style.display='block'}};
-$('settings').onclick=()=>$('modal').classList.add('open');$('close').onclick=()=>$('modal').classList.remove('open');$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').classList.remove('open')});
-history.forEach(m=>add(m.role,m.text,false));if(history.length)$('welcome').style.display='none';
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('install').style.display='inline-block'});$('install').onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('install').style.display='none'};
-if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+(function () {
+  'use strict';
+
+  var STORAGE_CHATS = 'noonari_conversations_v2';
+  var STORAGE_LEGACY = 'noonari_chat_v1';
+  var STORAGE_SETTINGS = 'noonari_settings_v2';
+  var NATIVE = (typeof window.NoonariNative !== 'undefined' && window.NoonariNative) ? window.NoonariNative : null;
+
+  var I18N = {
+    'roman-ur': {
+      dir: 'ltr',
+      welcomeTitle: 'Assalam-o-Alaikum! 👋',
+      welcomeDesc: 'Main Noonari AI hoon — Har Insaan Ke Liye AI. Urdu, Roman Urdu, Saraiki ya English mein sawal poochein, awaz mein baat karein, ya PDF aur documents samjhein.',
+      placeholder: 'Yahan apna sawal likhein...',
+      hint: 'Mic se bolein · 📎 PDF/Docs',
+      you: 'Aap',
+      bot: 'Noonari',
+      thinking: 'Noonari soch raha hai…',
+      drawerTitle: 'Chat History',
+      newChat: '+ New Chat',
+      search: 'Chats dhoondhein...',
+      export: '↗ Share / Export',
+      clearAll: 'Sab delete',
+      clear: 'Clear',
+      settingsTitle: 'Noonari Settings',
+      save: 'Save Settings',
+      close: 'Band karein',
+      testConn: 'Connection Check',
+      noServerNotice: 'Backend server URL abhi set nahi. Real Gemini AI replies ke liye Settings mein apna HTTPS server URL dalein. API key app mein kabhi nahi dalein.',
+      secureNotice: 'Secure mode: API keys server par protected hain. Chat history sirf is phone par save hoti hai.',
+      setupBtn: 'Backend URL set karein',
+      copy: 'Copy',
+      speak: 'Sunain',
+      stop: 'Rokein',
+      regen: 'Dobara',
+      copied: 'Copy ho gaya!',
+      listening: 'Sun raha hoon… bolein',
+      speaking: 'Bol raha hoon…',
+      tapToSpeak: 'Bolne ke liye mic dabayein',
+      confirmClear: 'Kya aap is chat ke messages clear karna chahte hain?',
+      confirmClearAll: 'Kya aap tamām saved chats delete karna chahte hain?',
+      noHistory: 'Abhi koi saved chat nahi.',
+      chips: [
+        ['📘 English seekhein', 'Mujhe English seekhne ka 30 din ka asaan plan bana do.'],
+        ['💼 Job & CV', 'Mere liye job dhoondhne aur acha CV banane ka step-by-step plan banao.'],
+        ['📄 PDF / Document madad', 'Mujhe batayein main PDF ya document attach kar ke kis tarah summarize aur translate kar sakta hoon.'],
+        ['💡 Business idea', 'Kam budget mein Pakistan mein shuru karne ke liye 3 practical business ideas do.']
+      ],
+      docActions: [
+        ['Summarize', 'Is document ka asaan aur mukhtasir khulasa (summary) points mein likh do.'],
+        ['Key points', 'Is document ke sab se ahem points nikal do.'],
+        ['Explain simply', 'Is document ko bohat asaan Roman Urdu mein samjha do.'],
+        ['Translate Urdu', 'Is document ka Urdu mein tarjuma kar do.'],
+        ['Saraiki', 'Is document da Saraiki wich asaan tarjuma kar deo.']
+      ]
+    },
+    'ur': {
+      dir: 'rtl',
+      welcomeTitle: 'السلام علیکم! 👋',
+      welcomeDesc: 'میں نوناری اے آئی ہوں — ہر انسان کے لیے اے آئی۔ اردو، رومن اردو، سرائیکی یا انگلش میں سوال پوچھیں، آواز میں بات کریں، یا پی ڈی ایف اور دستاویزات سمجھیں۔',
+      placeholder: 'یہاں اپنا سوال لکھیں...',
+      hint: 'مائیک سے بولیں · 📎 پی ڈی ایف / فائل',
+      you: 'آپ',
+      bot: 'نوناری',
+      thinking: 'نوناری سوچ رہا ہے…',
+      drawerTitle: 'چیٹ ہسٹری',
+      newChat: '+ نئی چیٹ',
+      search: 'چیٹس تلاش کریں...',
+      export: '↗ شیئر / محفوظ کریں',
+      clearAll: 'سب حذف کریں',
+      clear: 'صاف کریں',
+      settingsTitle: 'نوناری سیٹنگز',
+      save: 'سیٹنگز محفوظ کریں',
+      close: 'بند کریں',
+      testConn: 'کنکشن چیک کریں',
+      noServerNotice: 'بیک اینڈ سرور URL ابھی سیٹ نہیں۔ اصلی Gemini AI جوابات کے لیے سیٹنگز میں سرور URL درج کریں۔ API کی کبھی ایپ میں نہ ڈالیں۔',
+      secureNotice: 'محفوظ موڈ: API کیز سرور پر محفوظ ہیں۔ چیٹ ہسٹری صرف اس فون پر رہتی ہے۔',
+      setupBtn: 'سرور URL سیٹ کریں',
+      copy: 'کاپی',
+      speak: 'سنیں',
+      stop: 'روکیں',
+      regen: 'دوبارہ',
+      copied: 'کاپی ہو گیا!',
+      listening: 'سن رہا ہوں… بولیں',
+      speaking: 'بول رہا ہوں…',
+      tapToSpeak: 'بولنے کے لیے مائیک دبائیں',
+      confirmClear: 'کیا آپ اس چیٹ کے پیغامات صاف کرنا چاہتے ہیں؟',
+      confirmClearAll: 'کیا آپ تمام محفوظ چیٹس حذف کرنا چاہتے ہیں؟',
+      noHistory: 'ابھی کوئی محفوظ چیٹ نہیں ہے۔',
+      chips: [
+        ['📘 انگلش سیکھیں', 'مجھے انگلش سیکھنے کا 30 دن کا آسان منصوبہ بنا دیں۔'],
+        ['💼 نوکری اور سی وی', 'مجھے اچھی سی وی بنانے اور نوکری تلاش کرنے کے آسان مراحل بتائیں۔'],
+        ['🧠 مشکل کام آسان کریں', 'اس مشکل کام کو آسان قدموں میں تقسیم کریں: '],
+        ['💡 کاروبار کا آئیڈیا', 'کم بجٹ میں شروع ہونے والے 3 عملی کاروباری آئیڈیاز دیں۔']
+      ],
+      docActions: [
+        ['خلاصہ', 'اس دستاویز کا آسان اور مختصر خلاصہ نکات میں لکھ دیں۔'],
+        ['اہم نکات', 'اس دستاویز کے سب سے اہم نکات نکال دیں۔'],
+        ['آسان وضاحت', 'اس دستاویز کو سادہ اردو میں سمجھا دیں۔'],
+        ['انگلش ترجمہ', 'اس دستاویز کا انگلش میں ترجمہ کر دیں۔'],
+        ['سرائیکی ترجمہ', 'اس دستاویز کا سرائیکی میں ترجمہ کر دیں۔']
+      ]
+    },
+    'skr': {
+      dir: 'rtl',
+      welcomeTitle: 'اسلام علیکم! جی آیاں نوں 👋',
+      welcomeDesc: 'میں نوناری اے آئی ہاں — ہر انسان کیتے اے آئی۔ سرائیکی، اردو، رومن اردو یا انگلش وچ سوال پچھو، آواز نال گالھ کرو، یا پی ڈی ایف تے کاغذات سمجھو۔',
+      placeholder: 'اتھاں اپنا سوال لکھو...',
+      hint: 'مائیک نال بولو · 📎 پی ڈی ایف / فائل',
+      you: 'تساں',
+      bot: 'نوناری',
+      thinking: 'نوناری سوچیندا پیا ہے…',
+      drawerTitle: 'چیٹ ہسٹری',
+      newChat: '+ نویں چیٹ',
+      search: 'چیٹاں لبھو...',
+      export: '↗ شیئر کرو',
+      clearAll: 'ساریاں مٹاؤ',
+      clear: 'صاف کرو',
+      settingsTitle: 'نوناری سیٹنگز',
+      save: 'سیٹنگز محفوظ کرو',
+      close: 'بند کرو',
+      testConn: 'کنکشن چیک کرو',
+      noServerNotice: 'بیک اینڈ سرور URL حالی سیٹ کائنی۔ اصلی Gemini AI جواباں کیتے سیٹنگز وچ اپنا سرور URL لکھو۔ API کی کݙہیں ایپ وچ نہ پاؤ۔',
+      secureNotice: 'محفوظ موڈ: API کیز سرور تے محفوظ ہن۔ چیٹ ہسٹری صرف تہاݙے فون تے راہندی ہے۔',
+      setupBtn: 'سرور URL سیٹ کرو',
+      copy: 'کاپی',
+      speak: 'سنو',
+      stop: 'روکو',
+      regen: 'ولدا لکھو',
+      copied: 'کاپی تھی گیا!',
+      listening: 'سندا پیا ہاں… بولو',
+      speaking: 'بولیندا پیا ہاں…',
+      tapToSpeak: 'بولن کیتے مائیک دباؤ',
+      confirmClear: 'کیا تساں ایہہ چیٹ صاف کرنا چاہندے ہو؟',
+      confirmClearAll: 'کیا تساں ساریاں محفوظ چیٹاں مٹاوݨ چاہندے ہو؟',
+      noHistory: 'حالی کوئی محفوظ چیٹ کائنی۔',
+      chips: [
+        ['📘 انگلش سکھو', 'میکوں انگلش سکھݨ دا 30 ݙینہاں دا سوکھا پلان بݨا ݙیو۔'],
+        ['💼 نوکری تے سی وی', 'نوکری لبھݨ تے سوہݨی سی وی بݨاوݨ دے سوکھے طریقے ݙساؤ۔'],
+        ['🧠 اوکھا کم سوکھا', 'میݙے ہک اوکھے کم کوں سوکھے حصیاں وچ ونڈ ݙیو: '],
+        ['💡 کاروبار آئیڈیا', 'تھوڑے بجٹ نال شروع تھیوݨ آلے 3 کم کار دے آئیڈیاز ݙیو۔']
+      ],
+      docActions: [
+        ['خلاصہ', 'ایں کاغذ دا سوکھا تے مختصر خلاصہ سرائیکی وچ لکھ ݙیو۔'],
+        ['اہم گالھیں', 'ایں دستاویز دیاں سب توں اہم گالھیں کڈھ ݙیو۔'],
+        ['سوکھی وضاحت', 'اینکوں سوکھی سرائیکی وچ سمجھا ݙیو۔'],
+        ['اردو ترجمہ', 'ایں کاغذ دا اردو وچ ترجمہ کر ݙیو۔'],
+        ['انگلش ترجمہ', 'ایں کاغذ دا انگلش وچ ترجمہ کر ݙیو۔']
+      ]
+    },
+    'en': {
+      dir: 'ltr',
+      welcomeTitle: 'Assalam-o-Alaikum! 👋',
+      welcomeDesc: 'I am Noonari AI — Har Insaan Ke Liye AI. Ask in English, Urdu, Roman Urdu, or Saraiki, talk with voice chat, or analyze PDFs and documents.',
+      placeholder: 'Type your message here...',
+      hint: 'Tap mic to speak · 📎 PDF/Docs',
+      you: 'You',
+      bot: 'Noonari',
+      thinking: 'Noonari is thinking…',
+      drawerTitle: 'Chat History',
+      newChat: '+ New Chat',
+      search: 'Search chats...',
+      export: '↗ Share / Export',
+      clearAll: 'Delete all',
+      clear: 'Clear',
+      settingsTitle: 'Noonari Settings',
+      save: 'Save Settings',
+      close: 'Close',
+      testConn: 'Test Connection',
+      noServerNotice: 'No backend URL configured yet. Open Settings to connect your HTTPS Noonari server. Never paste API keys inside the app.',
+      secureNotice: 'Secure mode: API keys stay protected on the server. Chat history stays on this device.',
+      setupBtn: 'Set Backend URL',
+      copy: 'Copy',
+      speak: 'Listen',
+      stop: 'Stop',
+      regen: 'Retry',
+      copied: 'Copied!',
+      listening: 'Listening… speak now',
+      speaking: 'Speaking…',
+      tapToSpeak: 'Tap the mic to speak',
+      confirmClear: 'Clear messages in this chat?',
+      confirmClearAll: 'Delete all saved chats on this device?',
+      noHistory: 'No saved chats yet.',
+      chips: [
+        ['📘 Learn English', 'Create a simple 30-day plan for me to improve spoken English.'],
+        ['💼 Job & CV', 'Help me write a strong, simple CV and prepare for interviews.'],
+        ['🧠 Break down a task', 'Break this difficult task into simple steps: '],
+        ['💡 Business idea', 'Suggest 3 practical low-budget business ideas I can start.']
+      ],
+      docActions: [
+        ['Summarize', 'Summarize this document clearly in bullet points.'],
+        ['Key points', 'Extract the most important takeaways and action items from this document.'],
+        ['Explain simply', 'Explain this document in simple, easy-to-understand language.'],
+        ['Translate Urdu', 'Translate this document into clear Urdu.'],
+        ['Translate Saraiki', 'Translate this document into natural Saraiki.']
+      ]
+    }
+  };
+
+  function $(id) { return document.getElementById(id); }
+
+  function loadJson(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+  function saveJson(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+
+  // Settings
+  var defaultSettings = {
+    theme: 'dark',
+    language: 'roman-ur',
+    serverUrl: '',
+    accessToken: '',
+    autoSpeak: false,
+    speechRate: 1.0,
+    voiceAutoListen: true
+  };
+  var settings = Object.assign({}, defaultSettings, loadJson(STORAGE_SETTINGS, {}));
+
+  // If running inside Android native shell, sync saved server URL from SharedPreferences if present
+  if (NATIVE && typeof NATIVE.getServerUrl === 'function') {
+    var nativeUrl = NATIVE.getServerUrl();
+    if (nativeUrl && !settings.serverUrl) settings.serverUrl = nativeUrl;
+  }
+
+  // Conversations & migration from v1
+  var conversations = loadJson(STORAGE_CHATS, null);
+  if (!Array.isArray(conversations)) {
+    conversations = [];
+    var legacy = loadJson(STORAGE_LEGACY, []);
+    if (Array.isArray(legacy) && legacy.length) {
+      var migrated = legacy.map(function (m) {
+        return {
+          role: (m.role === 'bot' || m.role === 'assistant') ? 'assistant' : 'user',
+          text: String(m.text || ''),
+          ts: Date.now()
+        };
+      }).filter(function (m) { return m.text; });
+      if (migrated.length) {
+        conversations.push({
+          id: 'c_' + Date.now(),
+          title: migrated[0].text.slice(0, 42),
+          updatedAt: Date.now(),
+          messages: migrated
+        });
+      }
+    }
+  }
+
+  var activeChatId = null;
+  var pendingAttachment = null;
+  var isSending = false;
+  var voiceChatOpen = false;
+  var isListening = false;
+  var isSpeaking = false;
+  var deferredInstall = null;
+  var webRecognition = null;
+  var pendingNativeRequests = {};
+  var nativeReqCounter = 1;
+
+  function genId() {
+    return 'c_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+  }
+
+  function getActiveChat() {
+    if (!activeChatId) return null;
+    for (var i = 0; i < conversations.length; i++) {
+      if (conversations[i].id === activeChatId) return conversations[i];
+    }
+    return null;
+  }
+
+  function ensureActiveChat(firstTitle) {
+    var c = getActiveChat();
+    if (c) return c;
+    c = {
+      id: genId(),
+      title: (firstTitle || 'New Chat').slice(0, 46),
+      updatedAt: Date.now(),
+      messages: []
+    };
+    conversations.unshift(c);
+    activeChatId = c.id;
+    persistChats();
+    return c;
+  }
+
+  function persistChats() {
+    if (conversations.length > 60) conversations = conversations.slice(0, 60);
+    saveJson(STORAGE_CHATS, conversations);
+  }
+
+  function saveSettings() {
+    saveJson(STORAGE_SETTINGS, settings);
+    if (NATIVE && typeof NATIVE.setServerUrl === 'function') {
+      try { NATIVE.setServerUrl(settings.serverUrl || ''); } catch (e) {}
+    }
+  }
+
+  function isRtlText(text) {
+    if (!text) return false;
+    var rtlChars = text.match(/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/g);
+    if (!rtlChars) return false;
+    return rtlChars.length >= 2 && (rtlChars.length / Math.max(text.length, 1)) > 0.12;
+  }
+
+  function toast(msg) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.classList.remove('show'); }, 2400);
+  }
+
+  function t(key) {
+    var pack = I18N[settings.language] || I18N['roman-ur'];
+    return pack[key];
+  }
+
+  function resolveTheme(mode) {
+    if (mode === 'light' || mode === 'dark') return mode;
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) return 'light';
+    return 'dark';
+  }
+
+  function applyTheme() {
+    var eff = resolveTheme(settings.theme);
+    document.documentElement.setAttribute('data-theme', eff);
+    var color = eff === 'light' ? '#f3f7fa' : '#0b1220';
+    var meta = $('metaThemeColor');
+    if (meta) meta.setAttribute('content', color);
+    $('themeBtn').textContent = eff === 'light' ? '🌙' : '☀';
+    var segBtns = document.querySelectorAll('#themeSeg button');
+    for (var i = 0; i < segBtns.length; i++) {
+      segBtns[i].classList.toggle('active', segBtns[i].getAttribute('data-theme-val') === settings.theme);
+    }
+    if (NATIVE && typeof NATIVE.setTheme === 'function') {
+      try { NATIVE.setTheme(eff); } catch (e) {}
+    }
+  }
+
+  function isSameOriginWeb() {
+    return location.protocol === 'http:' || location.protocol === 'https:';
+  }
+
+  function getApiBase() {
+    var raw = (settings.serverUrl || '').trim().replace(/\/+$/, '');
+    if (raw) return raw;
+    if (!NATIVE && isSameOriginWeb()) return '';
+    return '';
+  }
+
+  function hasUsableBackend() {
+    return Boolean((settings.serverUrl || '').trim()) || (!NATIVE && isSameOriginWeb());
+  }
+
+  function updateStatusNotice() {
+    var ok = hasUsableBackend();
+    $('setupNoticeText').textContent = ok ? t('secureNotice') : t('noServerNotice');
+    $('setupNoticeAction').style.display = ok ? 'none' : 'block';
+    $('openServerSetupBtn').textContent = t('setupBtn');
+  }
+
+  function applyLanguage() {
+    var pack = I18N[settings.language] || I18N['roman-ur'];
+    var rtl = pack.dir === 'rtl';
+    document.body.classList.toggle('rtl-ui', rtl);
+    $('welcome').dir = pack.dir;
+    $('welcomeTitle').textContent = pack.welcomeTitle;
+    $('welcomeDesc').textContent = pack.welcomeDesc;
+    $('prompt').placeholder = pack.placeholder;
+    $('prompt').classList.toggle('rtl-input', rtl);
+    $('composerHint').textContent = pack.hint;
+    $('drawerTitle').textContent = pack.drawerTitle;
+    $('newChatBtn').textContent = pack.newChat;
+    $('historySearch').placeholder = pack.search;
+    $('exportChatBtn').textContent = pack.export;
+    $('clearAllBtn').textContent = pack.clearAll;
+    $('clearBtn').textContent = pack.clear;
+    $('settingsTitle').textContent = pack.settingsTitle;
+    $('saveSettingsBtn').textContent = pack.save;
+    $('closeModalBtn').textContent = pack.close;
+    $('testServerBtn').textContent = pack.testConn;
+    $('langSelect').value = settings.language;
+
+    var pills = document.querySelectorAll('#langBar .langpill');
+    for (var i = 0; i < pills.length; i++) {
+      pills[i].classList.toggle('active', pills[i].getAttribute('data-lang') === settings.language);
+    }
+
+    var chipsWrap = $('promptChips');
+    chipsWrap.innerHTML = '';
+    pack.chips.forEach(function (pair) {
+      var b = document.createElement('button');
+      b.className = 'chip';
+      b.textContent = pair[0];
+      b.addEventListener('click', function () {
+        $('prompt').value = pair[1];
+        $('prompt').focus();
+        autoResizeInput();
+      });
+      chipsWrap.appendChild(b);
+    });
+
+    renderAttachmentQuickActions();
+    updateStatusNotice();
+    renderHistoryList();
+  }
+
+  function autoResizeInput() {
+    var el = $('prompt');
+    el.style.height = 'auto';
+    el.style.height = Math.min(el.scrollHeight, 130) + 'px';
+  }
+
+  function formatTime(ts) {
+    if (!ts) return '';
+    try {
+      var d = new Date(ts);
+      var hh = d.getHours();
+      var mm = ('0' + d.getMinutes()).slice(-2);
+      var ampm = hh >= 12 ? 'PM' : 'AM';
+      hh = hh % 12 || 12;
+      return hh + ':' + mm + ' ' + ampm;
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function formatBytes(bytes) {
+    if (!bytes) return '';
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+  }
+
+  // Safe DOM-based Markdown renderer (zero innerHTML XSS)
+  function appendInlineMarkdown(parent, text) {
+    var re = /(\*\*[^*]+\*\*|`[^`]+`|\*[^*\n]+\*)/g;
+    var last = 0;
+    var m;
+    while ((m = re.exec(text)) !== null) {
+      if (m.index > last) parent.appendChild(document.createTextNode(text.slice(last, m.index)));
+      var tok = m[0];
+      if (tok.slice(0, 2) === '**' && tok.slice(-2) === '**') {
+        var strong = document.createElement('strong');
+        strong.textContent = tok.slice(2, -2);
+        parent.appendChild(strong);
+      } else if (tok.charAt(0) === '`' && tok.charAt(tok.length - 1) === '`') {
+        var code = document.createElement('code');
+        code.textContent = tok.slice(1, -1);
+        parent.appendChild(code);
+      } else if (tok.charAt(0) === '*' && tok.charAt(tok.length - 1) === '*') {
+        var em = document.createElement('em');
+        em.textContent = tok.slice(1, -1);
+        parent.appendChild(em);
+      }
+      last = m.index + tok.length;
+    }
+    if (last < text.length) parent.appendChild(document.createTextNode(text.slice(last)));
+  }
+
+  function renderSafeMarkdown(container, rawText) {
+    var text = String(rawText || '').replace(/\r\n/g, '\n');
+    var parts = text.split(/```/);
+    for (var i = 0; i < parts.length; i++) {
+      if (i % 2 === 1) {
+        var lines = parts[i].split('\n');
+        var lang = lines[0].trim();
+        var body = lang && /^[a-zA-Z0-9_+-]+$/.test(lang) ? lines.slice(1).join('\n') : parts[i];
+        var wrap = document.createElement('div');
+        wrap.className = 'code-wrap';
+        var bar = document.createElement('div');
+        bar.className = 'code-bar';
+        var lspan = document.createElement('span');
+        lspan.textContent = lang || 'code';
+        var cpBtn = document.createElement('button');
+        cpBtn.className = 'textbtn';
+        cpBtn.style.color = '#9be8cf';
+        cpBtn.textContent = t('copy');
+        (function (codeText) {
+          cpBtn.addEventListener('click', function () { copyText(codeText); });
+        })(body);
+        bar.appendChild(lspan);
+        bar.appendChild(cpBtn);
+        var pre = document.createElement('pre');
+        pre.textContent = body;
+        wrap.appendChild(bar);
+        wrap.appendChild(pre);
+        container.appendChild(wrap);
+      } else {
+        var blockLines = parts[i].split('\n');
+        var listEl = null;
+        var listType = null;
+        var flushList = function () {
+          if (listEl) {
+            container.appendChild(listEl);
+            listEl = null;
+            listType = null;
+          }
+        };
+        for (var j = 0; j < blockLines.length; j++) {
+          var line = blockLines[j];
+          var trimmed = line.trim();
+          if (!trimmed) {
+            flushList();
+            continue;
+          }
+          var ulMatch = /^[-*•]\s+(.+)/.exec(trimmed);
+          var olMatch = /^(\d+)[.)]\s+(.+)/.exec(trimmed);
+          var hMatch = /^#{1,4}\s+(.+)/.exec(trimmed);
+          if (ulMatch) {
+            if (listType !== 'ul') { flushList(); listEl = document.createElement('ul'); listType = 'ul'; }
+            var li = document.createElement('li');
+            if (isRtlText(ulMatch[1])) li.className = 'rtl-text';
+            appendInlineMarkdown(li, ulMatch[1]);
+            listEl.appendChild(li);
+          } else if (olMatch) {
+            if (listType !== 'ol') { flushList(); listEl = document.createElement('ol'); listType = 'ol'; }
+            var oli = document.createElement('li');
+            if (isRtlText(olMatch[2])) oli.className = 'rtl-text';
+            appendInlineMarkdown(oli, olMatch[2]);
+            listEl.appendChild(oli);
+          } else if (hMatch) {
+            flushList();
+            var h = document.createElement('h4');
+            if (isRtlText(hMatch[1])) h.className = 'rtl-text';
+            appendInlineMarkdown(h, hMatch[1]);
+            container.appendChild(h);
+          } else {
+            flushList();
+            var p = document.createElement('p');
+            if (isRtlText(trimmed)) p.className = 'rtl-text';
+            appendInlineMarkdown(p, line);
+            container.appendChild(p);
+          }
+        }
+        flushList();
+      }
+    }
+  }
+
+  function renderMessageNode(msg, index) {
+    var isUser = msg.role === 'user';
+    var node = document.createElement('div');
+    node.className = 'msg ' + (isUser ? 'user' : 'bot');
+
+    var head = document.createElement('div');
+    head.className = 'msg-head';
+    var who = document.createElement('strong');
+    who.textContent = isUser ? t('you') : (t('bot') + (msg.provider ? ' · ' + msg.provider : ''));
+    var time = document.createElement('span');
+    time.textContent = formatTime(msg.ts);
+    head.appendChild(who);
+    head.appendChild(time);
+    node.appendChild(head);
+
+    if (msg.attachmentName) {
+      var att = document.createElement('div');
+      att.className = 'att-badge';
+      att.textContent = '📎 ' + msg.attachmentName;
+      node.appendChild(att);
+    }
+
+    var body = document.createElement('div');
+    body.className = 'msg-body' + (isRtlText(msg.text) ? ' rtl-text' : ' ltr-text');
+    if (isUser) {
+      body.style.whiteSpace = 'pre-wrap';
+      body.textContent = msg.text;
+    } else {
+      renderSafeMarkdown(body, msg.text);
+    }
+    node.appendChild(body);
+
+    if (!isUser) {
+      var actions = document.createElement('div');
+      actions.className = 'msg-actions';
+
+      var cp = document.createElement('button');
+      cp.className = 'actbtn';
+      cp.textContent = '⧉ ' + t('copy');
+      cp.addEventListener('click', function () { copyText(msg.text); });
+      actions.appendChild(cp);
+
+      var sp = document.createElement('button');
+      sp.className = 'actbtn';
+      sp.textContent = '🔊 ' + t('speak');
+      sp.addEventListener('click', function () {
+        if (isSpeaking) stopSpeaking();
+        else speakText(msg.text);
+      });
+      actions.appendChild(sp);
+
+      var c = getActiveChat();
+      if (c && index === c.messages.length - 1) {
+        var rg = document.createElement('button');
+        rg.className = 'actbtn';
+        rg.textContent = '↻ ' + t('regen');
+        rg.addEventListener('click', regenerateLast);
+        actions.appendChild(rg);
+      }
+
+      node.appendChild(actions);
+    }
+    return node;
+  }
+
+  function renderActiveChat() {
+    var chatEl = $('chat');
+    chatEl.innerHTML = '';
+    var c = getActiveChat();
+    if (!c || !c.messages.length) {
+      $('welcome').style.display = 'block';
+      return;
+    }
+    $('welcome').style.display = 'none';
+    for (var i = 0; i < c.messages.length; i++) {
+      chatEl.appendChild(renderMessageNode(c.messages[i], i));
+    }
+    window.scrollTo(0, document.body.scrollHeight);
+  }
+
+  function renderHistoryList() {
+    var list = $('historyList');
+    var q = ($('historySearch').value || '').trim().toLowerCase();
+    list.innerHTML = '';
+    var filtered = conversations.filter(function (c) {
+      if (!q) return true;
+      if ((c.title || '').toLowerCase().indexOf(q) !== -1) return true;
+      return c.messages.some(function (m) {
+        return (m.text || '').toLowerCase().indexOf(q) !== -1;
+      });
+    });
+    if (!filtered.length) {
+      var empty = document.createElement('p');
+      empty.style.color = 'var(--muted)';
+      empty.style.fontSize = '13px';
+      empty.textContent = t('noHistory');
+      list.appendChild(empty);
+      return;
+    }
+    filtered.forEach(function (c) {
+      var row = document.createElement('div');
+      row.className = 'hist-item' + (c.id === activeChatId ? ' active' : '');
+      var titleBtn = document.createElement('button');
+      titleBtn.className = 'hist-title';
+      var st = document.createElement('strong');
+      st.textContent = c.title || 'New Chat';
+      var sm = document.createElement('small');
+      sm.textContent = (c.messages ? c.messages.length : 0) + ' msgs · ' + formatTime(c.updatedAt);
+      titleBtn.appendChild(st);
+      titleBtn.appendChild(sm);
+      titleBtn.addEventListener('click', function () {
+        activeChatId = c.id;
+        closeDrawer();
+        renderActiveChat();
+        renderHistoryList();
+      });
+
+      var delBtn = document.createElement('button');
+      delBtn.className = 'hist-del';
+      delBtn.textContent = '🗑';
+      delBtn.setAttribute('aria-label', 'Delete chat');
+      delBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        conversations = conversations.filter(function (x) { return x.id !== c.id; });
+        if (activeChatId === c.id) activeChatId = conversations.length ? conversations[0].id : null;
+        persistChats();
+        renderActiveChat();
+        renderHistoryList();
+      });
+
+      row.appendChild(titleBtn);
+      row.appendChild(delBtn);
+      list.appendChild(row);
+    });
+  }
+
+  function copyText(text) {
+    if (NATIVE && typeof NATIVE.copyText === 'function') {
+      NATIVE.copyText(String(text || ''));
+      toast(t('copied'));
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(String(text || '')).then(function () {
+        toast(t('copied'));
+      }).catch(function () { fallbackCopy(text); });
+    } else {
+      fallbackCopy(text);
+    }
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = String(text || '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); toast(t('copied')); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  function shareText(title, text) {
+    if (NATIVE && typeof NATIVE.shareText === 'function') {
+      NATIVE.shareText(title, text);
+      return;
+    }
+    if (navigator.share) {
+      navigator.share({ title: title, text: text }).catch(function () {});
+      return;
+    }
+    copyText(text);
+  }
+
+  // Native / Web HTTP request helper (avoids WebView CORS issues on Android 7.0+)
+  function httpRequest(method, path, bodyObj) {
+    var base = getApiBase();
+    var url = base + path;
+    var headers = { 'Content-Type': 'application/json' };
+    if (settings.accessToken) headers['Authorization'] = 'Bearer ' + settings.accessToken;
+
+    if (NATIVE && typeof NATIVE.apiRequest === 'function') {
+      if (!base) {
+        return Promise.reject(new Error('Backend URL set nahi hai. Settings mein apna HTTPS server URL dalein.'));
+      }
+      return new Promise(function (resolve, reject) {
+        var reqId = 'req_' + (nativeReqCounter++);
+        pendingNativeRequests[reqId] = { resolve: resolve, reject: reject };
+        try {
+          NATIVE.apiRequest(reqId, method, url, bodyObj ? JSON.stringify(bodyObj) : '', settings.accessToken || '');
+        } catch (err) {
+          delete pendingNativeRequests[reqId];
+          reject(err);
+        }
+      });
+    }
+
+    var opts = { method: method, headers: headers };
+    if (bodyObj && method !== 'GET') opts.body = JSON.stringify(bodyObj);
+    return fetch(url, opts).then(function (resp) {
+      return resp.text().then(function (txt) {
+        var json = {};
+        try { json = JSON.parse(txt || '{}'); } catch (e) {}
+        return { ok: resp.ok, status: resp.status, data: json };
+      });
+    });
+  }
+
+  window.__noonariApiCallback = function (reqId, ok, status, bodyStr, errMsg) {
+    var entry = pendingNativeRequests[reqId];
+    if (!entry) return;
+    delete pendingNativeRequests[reqId];
+    if (errMsg) {
+      entry.reject(new Error(errMsg));
+      return;
+    }
+    var json = {};
+    try { json = JSON.parse(bodyStr || '{}'); } catch (e) {}
+    entry.resolve({ ok: Boolean(ok), status: Number(status || 0), data: json });
+  };
+
+  function checkServerHealth(showBox) {
+    var box = $('healthBox');
+    if (showBox) {
+      box.classList.add('show');
+      box.textContent = 'Checking server…';
+    }
+    if (!hasUsableBackend()) {
+      $('statusDot').className = 'status-dot';
+      if (showBox) box.textContent = 'Please enter your HTTPS backend server URL first.';
+      return;
+    }
+    httpRequest('GET', '/api/health', null).then(function (res) {
+      if (!res.ok || !res.data || !res.data.ok) {
+        $('statusDot').className = 'status-dot err';
+        if (showBox) box.textContent = 'Server error (HTTP ' + res.status + '): ' + ((res.data && res.data.error) || 'Could not reach /api/health');
+        return;
+      }
+      var p = res.data.providers || {};
+      var active = [];
+      if (p.gemini) active.push('Gemini ✅');
+      if (p.groq) active.push('Groq ✅');
+      if (p.openrouter) active.push('OpenRouter ✅');
+      $('statusDot').className = res.data.anyProviderConfigured ? 'status-dot ok' : 'status-dot';
+      if (showBox) {
+        box.textContent = 'Connected! ' + (res.data.service || 'Noonari AI') + ' v' + (res.data.version || '2.0') +
+          '\nProviders: ' + (active.length ? active.join(', ') : 'None configured yet (add GEMINI_API_KEY on server)') +
+          '\nPDF/Vision: ' + (p.gemini ? 'Ready ✅' : 'Needs GEMINI_API_KEY on server');
+      }
+    }).catch(function (err) {
+      $('statusDot').className = 'status-dot err';
+      if (showBox) box.textContent = 'Connection failed: ' + err.message;
+    });
+  }
+
+  // Attachment handling
+  function renderAttachmentQuickActions() {
+    var wrap = $('attQuick');
+    wrap.innerHTML = '';
+    if (!pendingAttachment) return;
+    var acts = t('docActions');
+    acts.forEach(function (pair) {
+      var b = document.createElement('button');
+      b.textContent = pair[0];
+      b.addEventListener('click', function () {
+        $('prompt').value = pair[1];
+        sendMessage();
+      });
+      wrap.appendChild(b);
+    });
+  }
+
+  function setAttachment(att) {
+    pendingAttachment = att;
+    if (!att) {
+      $('attPreview').classList.remove('show');
+      $('attName').textContent = '';
+      $('attQuick').innerHTML = '';
+      return;
+    }
+    var meta = att.size ? ' (' + formatBytes(att.size) + (att.pages ? ', ' + att.pages + ' pages' : '') + ')' : '';
+    var icon = att.mimeType === 'application/pdf' ? '📕 ' : (att.mimeType.indexOf('image/') === 0 ? '🖼 ' : '📄 ');
+    $('attName').textContent = icon + att.name + meta;
+    $('attPreview').classList.add('show');
+    renderAttachmentQuickActions();
+    toast('File ready: ' + att.name);
+  }
+
+  window.__noonariDocumentPicked = function (jsonStr, errMsg) {
+    if (errMsg) { toast(errMsg); return; }
+    try {
+      var att = JSON.parse(jsonStr);
+      if (att && att.name) setAttachment(att);
+    } catch (e) {
+      toast('Could not read file.');
+    }
+  };
+
+  function handleWebFileSelect(file) {
+    if (!file) return;
+    var ext = (file.name.split('.').pop() || '').toLowerCase();
+    var mime = file.type || '';
+    if (!mime) {
+      if (ext === 'pdf') mime = 'application/pdf';
+      else if (ext === 'md') mime = 'text/markdown';
+      else if (ext === 'csv') mime = 'text/csv';
+      else if (ext === 'json') mime = 'application/json';
+      else if (ext === 'html') mime = 'text/html';
+      else if (ext === 'jpg' || ext === 'jpeg') mime = 'image/jpeg';
+      else if (ext === 'png') mime = 'image/png';
+      else if (ext === 'webp') mime = 'image/webp';
+      else mime = 'text/plain';
+    }
+    if (file.size > 6 * 1024 * 1024) {
+      toast('File 6 MB se bari hai. Chhoti file chunein.');
+      return;
+    }
+    var isBinary = mime === 'application/pdf' || mime.indexOf('image/') === 0;
+    var reader = new FileReader();
+    reader.onload = function () {
+      if (isBinary) {
+        var result = String(reader.result || '');
+        var base64 = result.indexOf(',') !== -1 ? result.split(',')[1] : result;
+        setAttachment({ name: file.name, mimeType: mime, size: file.size, data: base64 });
+      } else {
+        setAttachment({ name: file.name, mimeType: mime, size: file.size, text: String(reader.result || '').slice(0, 60000) });
+      }
+    };
+    reader.onerror = function () { toast('File read failed.'); };
+    if (isBinary) reader.readAsDataURL(file);
+    else reader.readAsText(file);
+  }
+
+  // Send message (fixes v1 bug where role:'bot' was dropped from history!)
+  function sendMessage(customText) {
+    if (isSending) return;
+    var rawText = (typeof customText === 'string') ? customText.trim() : $('prompt').value.trim();
+    var att = pendingAttachment;
+    if (!rawText && !att) return;
+    if (!rawText && att) rawText = t('docActions')[0][1];
+
+    var chat = ensureActiveChat(rawText);
+    var userMsg = {
+      role: 'user',
+      text: rawText,
+      ts: Date.now()
+    };
+    if (att) userMsg.attachmentName = att.name;
+    chat.messages.push(userMsg);
+    if (chat.messages.length === 1) chat.title = rawText.slice(0, 44);
+    chat.updatedAt = Date.now();
+    persistChats();
+
+    $('prompt').value = '';
+    autoResizeInput();
+    setAttachment(null);
+    renderActiveChat();
+    renderHistoryList();
+
+    isSending = true;
+    $('sendBtn').disabled = true;
+
+    var typing = document.createElement('div');
+    typing.className = 'msg bot';
+    typing.id = 'typingBubble';
+    typing.innerHTML = '<div class="typing"><span class="dot-pulse"></span><span class="dot-pulse"></span><span class="dot-pulse"></span> ' + t('thinking') + '</div>';
+    $('chat').appendChild(typing);
+    window.scrollTo(0, document.body.scrollHeight);
+
+    if (voiceChatOpen) {
+      $('voiceState').textContent = t('thinking');
+      $('voiceOverlay').classList.remove('active');
+    }
+
+    var historyPayload = chat.messages.slice(-14).map(function (m) {
+      return {
+        role: (m.role === 'assistant' || m.role === 'bot') ? 'assistant' : 'user',
+        content: m.text
+      };
+    });
+
+    var payload = {
+      messages: historyPayload,
+      language: settings.language
+    };
+    if (att) {
+      payload.attachment = {
+        name: att.name,
+        mimeType: att.mimeType,
+        data: att.data || '',
+        text: att.text || ''
+      };
+    }
+
+    httpRequest('POST', att ? '/api/document' : '/api/chat', payload).then(function (res) {
+      var tnode = $('typingBubble');
+      if (tnode) tnode.remove();
+      if (!res.ok) {
+        throw new Error((res.data && res.data.error) || ('Server error (' + res.status + ')'));
+      }
+      var reply = res.data && res.data.reply;
+      if (!reply) throw new Error('AI se jawab nahi mila. Dobara koshish karein.');
+      chat.messages.push({
+        role: 'assistant',
+        text: reply,
+        provider: res.data.provider || '',
+        ts: Date.now()
+      });
+      chat.updatedAt = Date.now();
+      persistChats();
+      renderActiveChat();
+      renderHistoryList();
+      if (voiceChatOpen) {
+        $('voiceTranscript').textContent = reply.slice(0, 320);
+        speakText(reply, true);
+      } else if (settings.autoSpeak) {
+        speakText(reply, false);
+      }
+    }).catch(function (err) {
+      var tnode = $('typingBubble');
+      if (tnode) tnode.remove();
+      var msg = 'Maazrat! Abhi AI service available nahi. ' + err.message + '\n\nSettings mein Backend URL aur server API key check karein. Aapki chat history isi device par save hai.';
+      chat.messages.push({
+        role: 'assistant',
+        text: msg,
+        ts: Date.now()
+      });
+      chat.updatedAt = Date.now();
+      persistChats();
+      renderActiveChat();
+      if (voiceChatOpen) {
+        $('voiceState').textContent = err.message;
+        $('voiceTranscript').textContent = msg;
+      }
+    }).then(function () {
+      isSending = false;
+      $('sendBtn').disabled = false;
+    });
+  }
+
+  function regenerateLast() {
+    var c = getActiveChat();
+    if (!c || isSending || c.messages.length < 2) return;
+    if (c.messages[c.messages.length - 1].role === 'assistant') c.messages.pop();
+    var lastUser = c.messages[c.messages.length - 1];
+    if (!lastUser || lastUser.role !== 'user') return;
+    c.messages.pop();
+    persistChats();
+    sendMessage(lastUser.text);
+  }
+
+  // Voice Input (Native Android SpeechRecognizer -> Web Speech API fallback)
+  function getSpeechLocale() {
+    if (settings.language === 'ur' || settings.language === 'skr') return 'ur-PK';
+    if (settings.language === 'en') return 'en-PK';
+    return 'ur-PK';
+  }
+
+  function setListeningUi(on) {
+    isListening = on;
+    $('micBtn').classList.toggle('listening', on);
+    if (voiceChatOpen) {
+      $('voiceOverlay').classList.toggle('active', on);
+      $('voiceState').textContent = on ? t('listening') : t('tapToSpeak');
+    }
+  }
+
+  function startListening() {
+    stopSpeaking();
+    var locale = getSpeechLocale();
+    if (NATIVE && typeof NATIVE.startVoiceInput === 'function') {
+      setListeningUi(true);
+      NATIVE.startVoiceInput(locale);
+      return;
+    }
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      toast('Voice input is browser/device par support nahi.');
+      return;
+    }
+    if (webRecognition) {
+      try { webRecognition.stop(); } catch (e) {}
+    }
+    webRecognition = new SR();
+    webRecognition.lang = locale;
+    webRecognition.interimResults = true;
+    webRecognition.maxAlternatives = 1;
+    var finalText = '';
+    webRecognition.onstart = function () { setListeningUi(true); };
+    webRecognition.onresult = function (e) {
+      var interim = '';
+      for (var i = e.resultIndex; i < e.results.length; i++) {
+        if (e.results[i].isFinal) finalText += e.results[i][0].transcript;
+        else interim += e.results[i][0].transcript;
+      }
+      var shown = (finalText + ' ' + interim).trim();
+      if (voiceChatOpen) $('voiceTranscript').textContent = shown || t('listening');
+      else { $('prompt').value = shown; autoResizeInput(); }
+    };
+    webRecognition.onerror = function (e) {
+      setListeningUi(false);
+      if (e && e.error !== 'no-speech' && e.error !== 'aborted') toast('Mic error: ' + e.error);
+    };
+    webRecognition.onend = function () {
+      setListeningUi(false);
+      var tval = finalText.trim();
+      if (tval && voiceChatOpen) sendMessage(tval);
+    };
+    try { webRecognition.start(); } catch (e) { setListeningUi(false); }
+  }
+
+  function stopListening() {
+    setListeningUi(false);
+    if (NATIVE && typeof NATIVE.stopVoiceInput === 'function') {
+      try { NATIVE.stopVoiceInput(); } catch (e) {}
+    }
+    if (webRecognition) {
+      try { webRecognition.stop(); } catch (e) {}
+    }
+  }
+
+  window.__noonariVoicePartial = function (text) {
+    if (!text) return;
+    if (voiceChatOpen) $('voiceTranscript').textContent = text;
+    else { $('prompt').value = text; autoResizeInput(); }
+  };
+  window.__noonariVoiceResult = function (text) {
+    setListeningUi(false);
+    if (!text) return;
+    if (voiceChatOpen) {
+      $('voiceTranscript').textContent = text;
+      sendMessage(text);
+    } else {
+      $('prompt').value = text;
+      autoResizeInput();
+      $('prompt').focus();
+    }
+  };
+  window.__noonariVoiceError = function (errMsg) {
+    setListeningUi(false);
+    if (errMsg) toast(errMsg);
+  };
+
+  // Text-to-Speech (Native Android TTS -> Web speechSynthesis fallback)
+  function stripForSpeech(text) {
+    return String(text || '')
+      .replace(/```[\s\S]*?```/g, ' code block ')
+      .replace(/[#*_`>~]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 2500);
+  }
+
+  function speakText(text, resumeListenAfter) {
+    var clean = stripForSpeech(text);
+    if (!clean) return;
+    stopSpeaking();
+    var locale = isRtlText(clean) ? 'ur-PK' : 'en-US';
+    var rate = Number(settings.speechRate || 1.0);
+    isSpeaking = true;
+    if (voiceChatOpen) {
+      $('voiceState').textContent = t('speaking');
+      $('voiceOverlay').classList.add('active');
+    }
+    speakText._resume = Boolean(resumeListenAfter);
+
+    if (NATIVE && typeof NATIVE.speakText === 'function') {
+      NATIVE.speakText(clean, locale, rate);
+      return;
+    }
+    if ('speechSynthesis' in window) {
+      var u = new SpeechSynthesisUtterance(clean);
+      u.lang = locale;
+      u.rate = rate;
+      u.onend = function () { window.__noonariTtsDone(); };
+      u.onerror = function () { window.__noonariTtsDone(); };
+      window.speechSynthesis.speak(u);
+    } else {
+      isSpeaking = false;
+      toast('Text-to-speech available nahi hai.');
+    }
+  }
+
+  function stopSpeaking() {
+    isSpeaking = false;
+    speakText._resume = false;
+    if (NATIVE && typeof NATIVE.stopSpeaking === 'function') {
+      try { NATIVE.stopSpeaking(); } catch (e) {}
+    }
+    if ('speechSynthesis' in window) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+    if (voiceChatOpen && !isListening && !isSending) {
+      $('voiceOverlay').classList.remove('active');
+      $('voiceState').textContent = t('tapToSpeak');
+    }
+  }
+
+  window.__noonariTtsDone = function () {
+    isSpeaking = false;
+    var shouldResume = speakText._resume && voiceChatOpen && settings.voiceAutoListen && !isSending;
+    speakText._resume = false;
+    if (voiceChatOpen) {
+      $('voiceOverlay').classList.remove('active');
+      $('voiceState').textContent = t('tapToSpeak');
+    }
+    if (shouldResume) {
+      setTimeout(function () {
+        if (voiceChatOpen && !isListening && !isSending) startListening();
+      }, 450);
+    }
+  };
+
+  // Drawer & Modal controls
+  function openDrawer() {
+    renderHistoryList();
+    $('drawerBackdrop').classList.add('open');
+    $('drawer').classList.add('open');
+  }
+  function closeDrawer() {
+    $('drawerBackdrop').classList.remove('open');
+    $('drawer').classList.remove('open');
+  }
+  function openSettings() {
+    $('serverUrlInput').value = settings.serverUrl || '';
+    $('accessTokenInput').value = settings.accessToken || '';
+    $('autoSpeakToggle').checked = Boolean(settings.autoSpeak);
+    $('speechRateInput').value = String(settings.speechRate || 1.0);
+    $('speechRateVal').textContent = Number(settings.speechRate || 1.0).toFixed(1) + 'x';
+    $('langSelect').value = settings.language;
+    $('modal').classList.add('open');
+  }
+  function closeSettings() {
+    $('modal').classList.remove('open');
+  }
+
+  function startNewChat() {
+    activeChatId = null;
+    setAttachment(null);
+    closeDrawer();
+    renderActiveChat();
+    renderHistoryList();
+  }
+
+  // Event listeners
+  $('sendBtn').addEventListener('click', function () { sendMessage(); });
+  $('prompt').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
+  });
+  $('prompt').addEventListener('input', autoResizeInput);
+
+  $('attachBtn').addEventListener('click', function () {
+    if (NATIVE && typeof NATIVE.pickDocument === 'function') NATIVE.pickDocument();
+    else $('fileInput').click();
+  });
+  $('fileInput').addEventListener('change', function (e) {
+    if (e.target.files && e.target.files[0]) handleWebFileSelect(e.target.files[0]);
+    e.target.value = '';
+  });
+  $('attRemove').addEventListener('click', function () { setAttachment(null); });
+
+  $('micBtn').addEventListener('click', function () {
+    if (isListening) stopListening();
+    else startListening();
+  });
+
+  $('voiceChatBtn').addEventListener('click', function () {
+    voiceChatOpen = true;
+    $('voiceOverlay').classList.add('open');
+    $('voiceAutoToggle').textContent = 'Auto-listen: ' + (settings.voiceAutoListen ? 'ON' : 'OFF');
+    startListening();
+  });
+  $('voiceCloseBtn').addEventListener('click', function () {
+    voiceChatOpen = false;
+    stopListening();
+    stopSpeaking();
+    $('voiceOverlay').classList.remove('open');
+  });
+  $('voiceOrbBtn').addEventListener('click', function () {
+    if (isSpeaking) stopSpeaking();
+    else if (isListening) stopListening();
+    else startListening();
+  });
+  $('voiceAutoToggle').addEventListener('click', function () {
+    settings.voiceAutoListen = !settings.voiceAutoListen;
+    saveSettings();
+    $('voiceAutoToggle').textContent = 'Auto-listen: ' + (settings.voiceAutoListen ? 'ON' : 'OFF');
+  });
+  $('voiceStopSpeakBtn').addEventListener('click', stopSpeaking);
+
+  $('themeBtn').addEventListener('click', function () {
+    var eff = resolveTheme(settings.theme);
+    settings.theme = eff === 'dark' ? 'light' : 'dark';
+    saveSettings();
+    applyTheme();
+  });
+
+  var themeSegBtns = document.querySelectorAll('#themeSeg button');
+  for (var i = 0; i < themeSegBtns.length; i++) {
+    themeSegBtns[i].addEventListener('click', function () {
+      settings.theme = this.getAttribute('data-theme-val');
+      saveSettings();
+      applyTheme();
+    });
+  }
+
+  var langPills = document.querySelectorAll('#langBar .langpill');
+  for (var j = 0; j < langPills.length; j++) {
+    langPills[j].addEventListener('click', function () {
+      settings.language = this.getAttribute('data-lang');
+      saveSettings();
+      applyLanguage();
+    });
+  }
+  $('langSelect').addEventListener('change', function () {
+    settings.language = this.value;
+    saveSettings();
+    applyLanguage();
+  });
+
+  $('historyBtn').addEventListener('click', openDrawer);
+  $('drawerCloseBtn').addEventListener('click', closeDrawer);
+  $('drawerBackdrop').addEventListener('click', closeDrawer);
+  $('newChatBtn').addEventListener('click', startNewChat);
+  $('newChatInline').addEventListener('click', startNewChat);
+  $('historySearch').addEventListener('input', renderHistoryList);
+
+  $('clearBtn').addEventListener('click', function () {
+    var c = getActiveChat();
+    if (!c || !c.messages.length) return;
+    if (confirm(t('confirmClear'))) {
+      c.messages = [];
+      c.updatedAt = Date.now();
+      persistChats();
+      renderActiveChat();
+      renderHistoryList();
+    }
+  });
+  $('clearAllBtn').addEventListener('click', function () {
+    if (!conversations.length) return;
+    if (confirm(t('confirmClearAll'))) {
+      conversations = [];
+      activeChatId = null;
+      persistChats();
+      closeDrawer();
+      renderActiveChat();
+      renderHistoryList();
+    }
+  });
+  $('exportChatBtn').addEventListener('click', function () {
+    var c = getActiveChat();
+    if (!c || !c.messages.length) { toast(t('noHistory')); return; }
+    var text = 'Noonari AI — ' + (c.title || 'Chat') + '\n\n' + c.messages.map(function (m) {
+      return (m.role === 'user' ? 'User' : 'Noonari AI') + ':\n' + m.text;
+    }).join('\n\n---\n\n');
+    shareText(c.title || 'Noonari AI Chat', text);
+  });
+
+  $('settingsBtn').addEventListener('click', openSettings);
+  $('openServerSetupBtn').addEventListener('click', openSettings);
+  $('closeModalBtn').addEventListener('click', closeSettings);
+  $('modal').addEventListener('click', function (e) { if (e.target === $('modal')) closeSettings(); });
+  $('speechRateInput').addEventListener('input', function () {
+    $('speechRateVal').textContent = Number(this.value).toFixed(1) + 'x';
+  });
+  $('testServerBtn').addEventListener('click', function () {
+    settings.serverUrl = $('serverUrlInput').value.trim().replace(/\/+$/, '');
+    settings.accessToken = $('accessTokenInput').value.trim();
+    checkServerHealth(true);
+  });
+  $('saveSettingsBtn').addEventListener('click', function () {
+    var url = $('serverUrlInput').value.trim().replace(/\/+$/, '');
+    if (url && url.indexOf('https://') !== 0 && url.indexOf('http://localhost') !== 0 && url.indexOf('http://127.0.0.1') !== 0 && url.indexOf('http://10.0.2.2') !== 0) {
+      toast('Security ke liye HTTPS URL use karein (https://...)');
+      return;
+    }
+    settings.serverUrl = url;
+    settings.accessToken = $('accessTokenInput').value.trim();
+    settings.autoSpeak = $('autoSpeakToggle').checked;
+    settings.speechRate = Number($('speechRateInput').value || 1.0);
+    saveSettings();
+    updateStatusNotice();
+    closeSettings();
+    toast('Settings saved!');
+    checkServerHealth(false);
+  });
+
+  // Back button hook for Android shell
+  window.__noonariBackPressed = function () {
+    if ($('voiceOverlay').classList.contains('open')) {
+      $('voiceCloseBtn').click();
+      return true;
+    }
+    if ($('modal').classList.contains('open')) {
+      closeSettings();
+      return true;
+    }
+    if ($('drawer').classList.contains('open')) {
+      closeDrawer();
+      return true;
+    }
+    return false;
+  };
+
+  // PWA install prompt
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredInstall = e;
+    $('installBtn').style.display = 'inline-block';
+  });
+  $('installBtn').addEventListener('click', function () {
+    if (!deferredInstall) return;
+    deferredInstall.prompt();
+    deferredInstall.userChoice.then(function () {
+      deferredInstall = null;
+      $('installBtn').style.display = 'none';
+    });
+  });
+
+  // Service worker (only on http/https web, never inside file:// Android asset)
+  if ('serviceWorker' in navigator && isSameOriginWeb()) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
+
+  // Init
+  if (conversations.length) activeChatId = conversations[0].id;
+  applyTheme();
+  applyLanguage();
+  renderActiveChat();
+  checkServerHealth(false);
+})();
 </script>
-</body></html>
+</body>
+</html>
