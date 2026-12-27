@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="Noonari AI — helpful AI tools for everyone.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Noonari AI</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#111c2e;--panel2:#17243a;--text:#edf3ff;--muted:#9aabc4;--accent:#63d6b1;--line:#263750;--user:#174c4b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#152b3d 0,#0b1220 52%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100dvh}
+.app{max-width:850px;margin:auto;min-height:100dvh;display:flex;flex-direction:column;padding:0 14px env(safe-area-inset-bottom)}
+header{position:sticky;top:0;z-index:2;background:#0b1220ed;backdrop-filter:blur(14px);padding:14px 2px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.logo{height:44px;width:44px;border-radius:15px;background:linear-gradient(145deg,#64e2bd,#168b80);display:grid;place-items:center;color:#08231f;font-size:25px;font-weight:900;box-shadow:0 8px 28px #30c6a333}
+.brand{flex:1}.brand h1{font-size:18px;margin:0;letter-spacing:.2px}.brand p{font-size:11px;color:var(--muted);margin:2px 0 0}.pill{font-size:10px;border:1px solid #2d7868;color:#9af2d8;padding:5px 8px;border-radius:20px}
+main{flex:1;padding:20px 0 14px}.welcome{padding:20px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(140deg,#14263a,#101a2a);margin-bottom:16px}
+.welcome h2{font-size:24px;line-height:1.2;margin:0 0 8px}.welcome p{color:var(--muted);margin:0;line-height:1.55}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.chip{border:1px solid #34516a;background:#17283d;color:#d9e9f7;padding:9px 12px;border-radius:20px;font-size:12px}
+.chat{display:flex;flex-direction:column;gap:12px;padding-bottom:12px}.msg{max-width:88%;padding:12px 14px;border-radius:17px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.bot{align-self:flex-start;background:var(--panel2);border:1px solid var(--line);border-bottom-left-radius:5px}.user{align-self:flex-end;background:var(--user);border:1px solid #28716b;border-bottom-right-radius:5px}.meta{display:block;font-size:10px;color:var(--muted);margin-bottom:4px}
+.composer{position:sticky;bottom:0;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#0b1220 18%)}.composebox{display:flex;gap:8px;background:var(--panel);border:1px solid #34465f;border-radius:18px;padding:7px;align-items:flex-end}
+textarea{flex:1;resize:none;border:0;outline:0;background:transparent;color:var(--text);font:inherit;padding:9px 7px;max-height:130px;min-height:42px}button{border:0;cursor:pointer;font:inherit}.send{height:42px;width:46px;border-radius:13px;background:var(--accent);color:#06231d;font-size:19px;font-weight:800}.send:disabled{opacity:.45}
+.tools{display:flex;justify-content:space-between;align-items:center;padding:8px 3px 0;color:var(--muted);font-size:11px}.textbtn{background:none;color:var(--muted);padding:5px}.notice{font-size:11px;color:#d6bb7c;line-height:1.45;margin-top:10px}
+footer{text-align:center;color:#70839f;font-size:10px;padding:4px 0 12px}
+.modal{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;justify-content:center;z-index:5}.modal.open{display:flex}.sheet{background:#111c2e;border:1px solid var(--line);border-radius:22px 22px 0 0;padding:20px;width:min(100%,600px);max-height:85dvh;overflow:auto}.sheet h3{margin:0 0 14px}.sheet p{color:var(--muted);line-height:1.5;font-size:13px}.sheet button{background:#20334c;color:var(--text);border:1px solid #38516e;padding:10px 13px;border-radius:12px;margin:5px 5px 0 0}
+@media(min-width:650px){.app{padding-left:24px;padding-right:24px}.welcome{padding:26px}.welcome h2{font-size:29px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="logo">N</div><div class="brand"><h1>Noonari AI</h1><p>Har insaan ke liye AI</p></div><span class="pill">ONLINE READY</span><button class="textbtn" id="settings" aria-label="Settings">⚙</button></header>
+<main>
+<section class="welcome" id="welcome"><h2>Assalam-o-Alaikum! 👋</h2><p>Main Noonari hoon. Aap sawal pooch sakte hain, ideas bana sakte hain aur apne kaam ko steps mein plan kar sakte hain.</p><div class="chips"><button class="chip" data-prompt="Mujhe English seekhne ka 30 din ka plan bana do.">📘 English seekhein</button><button class="chip" data-prompt="Mere liye job dhoondhne aur CV banane ka plan banao.">💼 Job & CV</button><button class="chip" data-prompt="Is mushkil kaam ko asaan steps mein divide karo: ">🧠 Heavy task</button><button class="chip" data-prompt="Mujhe ek chhota business shuru karne ka low-budget plan do.">💡 Business idea</button></div><div class="notice">Note: Online AI: server par free-tier API key configure hone par real jawab milenge. Free quotas aur availability provider ke control mein hain.</div></section>
+<section class="chat" id="chat" aria-live="polite"></section>
+</main>
+<div class="composer"><div class="composebox"><textarea id="prompt" rows="1" placeholder="Yahan apna sawal likhein..." aria-label="Message"></textarea><button class="send" id="send" aria-label="Send">➤</button></div><div class="tools"><span>Enter = send · Shift+Enter = new line</span><button class="textbtn" id="clear">Chat clear karein</button></div></div>
+<footer>Noonari AI · Community-first project · Demo build 1.0</footer>
+</div>
+<div class="modal" id="modal"><div class="sheet"><h3>Noonari settings</h3><p><b>Language:</b> Filhaal Roman Urdu aur English interface. AI model connect hone ke baad language support barhaya ja sakta hai.</p><p><b>Privacy:</b> Chat history isi device ke browser mein save hoti hai. Shared/public phone par chat clear kar dein.</p><p><b>AI status:</b> Server par Gemini, Groq ya OpenRouter ki key configure honi chahiye. App mein API key enter na karein.</p><button id="close">Band karein</button><button id="install" style="display:none">Install app</button></div></div>
+<script>
+const $=id=>document.getElementById(id), chat=$('chat'), input=$('prompt');let deferredInstall=null;
+const KEY='noonari_chat_v1';
+function safeLoad(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}}
+let history=safeLoad();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(history.slice(-80)))}catch{}}
+function add(role,text,store=true){const node=document.createElement('div');node.className='msg '+(role==='user'?'user':'bot');const label=document.createElement('span');label.className='meta';label.textContent=role==='user'?'Aap':'Noonari';node.append(label,document.createTextNode(text));chat.append(node);if(store){history.push({role,text});save()}window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})}
+async function askOnline(q){
+  const messages=history.filter(m=>m.role==='user'||m.role==='assistant').slice(-12).map(m=>({role:m.role==='bot'?'assistant':'user',content:m.text}));
+  // Include the current user prompt (history already contains it).
+  const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages})});
+  let data={};try{data=await response.json()}catch{}
+  if(!response.ok)throw new Error(data.error||`Server error (${response.status})`);
+  if(!data.reply)throw new Error('AI se jawab nahi mila. Dobara koshish karein.');
+  return data.reply;
+}
+async function send(){const q=input.value.trim();if(!q)return;$('welcome').style.display='none';add('user',q);input.value='';input.style.height='auto';$('send').disabled=true;
+  const wait=document.createElement('div');wait.className='msg bot';wait.id='typing';wait.textContent='Noonari soch raha hai…';chat.append(wait);
+  try{const answer=await askOnline(q);wait.remove();add('bot',answer)}
+  catch(err){wait.remove();add('bot','Maazrat! Abhi AI service available nahi. '+err.message+'\\n\\nServer admin se API key aur free quota check karwayein. Aapki chat history isi device par save hai.')}
+  finally{$('send').disabled=false}
+}
+$('send').addEventListener('click',send);input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,130)+'px'});
+document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>{input.value=b.dataset.prompt;input.focus()}));
+$('clear').onclick=()=>{if(confirm('Kya aap is device se Noonari chat history clear karna chahte hain?')){history=[];save();chat.innerHTML='';$('welcome').style.display='block'}};
+$('settings').onclick=()=>$('modal').classList.add('open');$('close').onclick=()=>$('modal').classList.remove('open');$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').classList.remove('open')});
+history.forEach(m=>add(m.role,m.text,false));if(history.length)$('welcome').style.display='none';
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('install').style.display='inline-block'});$('install').onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('install').style.display='none'};
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
