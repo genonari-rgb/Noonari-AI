@@ -1,9 +1,10 @@
-NOONARI AI — BUILD 2.0 (ANDROID APK + SECURE BACKEND + PWA)
-==============================================================
+NOONARI AI — BUILD 2.1 (ANDROID 7.0–17 APK + SECURE BACKEND + PWA)
+==================================================================
 Tagline: Har Insaan Ke Liye AI
 
-WHAT IS NEW IN BUILD 2.0
-- Native Android app (Android 7.0+ / API 24 se Android 15 tak)
+WHAT IS NEW IN BUILD 2.1
+- Native Android app (Android 7.0 / API 24 se Android 16 & Android 17 / API 37 tak)
+- Predictive Back support (Android 16 & 17), mandatory edge-to-edge insets, adaptive large screens, aur background-audio cleanup
 - 4 Zabanain: Urdu (اردو), Roman Urdu, Saraiki (سرائیکی), aur English (RTL support ke sath)
 - Voice Input (mic se bolein) + Hands-free Voice Chat (awaz mein sawal jawab)
 - PDF, Text Documents (TXT/MD/CSV/JSON/HTML), aur Images ki madad (Gemini API ke zariye)

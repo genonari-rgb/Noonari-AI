@@ -1,4 +1,4 @@
-const CACHE = 'noonari-online-v3';
+const CACHE = 'noonari-online-v4';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', (e) => {

@@ -7,7 +7,7 @@ Noonari AI is a complete Android AI chatbot app (**Android 7.0+**) paired with a
 ## Features
 
 - **4 Languages with RTL Support**: Urdu (`اردو`), Roman Urdu, Saraiki (`سرائیکی`), and English — with automatic right-to-left layout and Nastaliq-friendly typography.
-- **Android 7.0+ Compatible**: Native lightweight Android shell (`minSdk 24`, `targetSdk 35`) with edge-to-edge safe insets across Android 7.0 to Android 15.
+- **Android 7.0 to Android 17 Compatible**: Native lightweight Android shell (`minSdk 24`, `compileSdk 37`, `targetSdk 37`) with Predictive Back (`OnBackInvokedCallback`), edge-to-edge safe insets, adaptive large-screen layouts, and Android 17 background-audio/security compliance.
 - **Gemini AI + Optional Fallback**: Uses `gemini-3.8-flash` on the server by default, preserving optional Groq (`openai/gpt-oss-20b`) and OpenRouter (`openrouter/free`) fallback.
 - **Voice Input & Hands-Free Voice Chat**: Native Android `SpeechRecognizer` (with system dialog fallback) and `TextToSpeech` voice reply loop.
 - **PDF & Document Assistance**: Pick PDFs, TXT, MD, CSV, JSON, HTML, and images (JPG/PNG/WEBP) using Android's Storage Access Framework (`PdfRenderer` page count + image compression + Gemini multimodal PDF/vision understanding).

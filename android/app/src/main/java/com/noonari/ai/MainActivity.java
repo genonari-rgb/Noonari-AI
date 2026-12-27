@@ -25,6 +25,8 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
 
 import org.json.JSONObject;
 
@@ -35,12 +37,13 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
  * Noonari AI — Har Insaan Ke Liye AI
- * Lightweight native Android wrapper (Android 7.0+ / API 24 to Android 15 / API 35).
+ * Lightweight native Android wrapper (Android 7.0 / API 24 through Android 17 / API 37).
  * API keys are NEVER stored in this app; all AI requests go through the configured HTTPS backend.
  */
 public class MainActivity extends Activity implements VoiceHelper.Listener {
@@ -48,11 +51,13 @@ public class MainActivity extends Activity implements VoiceHelper.Listener {
     private static final String PREF_SERVER_URL = "server_url";
     private static final int REQUEST_AUDIO_PERMISSION = 3001;
 
+    private FrameLayout rootLayout;
     private WebView webView;
     private VoiceHelper voiceHelper;
     private SharedPreferences prefs;
     private ExecutorService networkExecutor;
     private String pendingVoiceLocale = null;
+    private OnBackInvokedCallback backInvokedCallback;
 
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
     @Override
@@ -63,11 +68,11 @@ public class MainActivity extends Activity implements VoiceHelper.Listener {
         networkExecutor = Executors.newFixedThreadPool(3);
         voiceHelper = new VoiceHelper(this, this);
 
-        FrameLayout root = new FrameLayout(this);
-        root.setBackgroundColor(Color.parseColor("#0B1220"));
+        rootLayout = new FrameLayout(this);
+        rootLayout.setBackgroundColor(Color.parseColor("#0B1220"));
 
-        // Safe inset handling for Android 7.0 through Android 15 edge-to-edge + keyboard
-        root.setOnApplyWindowInsetsListener((v, insets) -> {
+        // Edge-to-edge safe inset handling for Android 7.0 through Android 17 (including IME & cutouts)
+        rootLayout.setOnApplyWindowInsetsListener((v, insets) -> {
             if (Build.VERSION.SDK_INT >= 30) {
                 android.graphics.Insets bars = insets.getInsets(
                         WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime()
@@ -124,21 +129,55 @@ public class MainActivity extends Activity implements VoiceHelper.Listener {
             }
         });
 
-        root.addView(webView, new FrameLayout.LayoutParams(
+        rootLayout.addView(webView, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT,
                 FrameLayout.LayoutParams.MATCH_PARENT
         ));
-        setContentView(root);
+        setContentView(rootLayout);
 
+        registerPredictiveBack();
         applySystemBarTheme(false);
         webView.loadUrl("file:///android_asset/index.html");
+    }
+
+    /**
+     * Registers Predictive Back callback required on Android 16 (API 36) and Android 17 (API 37),
+     * where Activity.onBackPressed() is no longer invoked by default.
+     */
+    private void registerPredictiveBack() {
+        if (Build.VERSION.SDK_INT >= 33) {
+            backInvokedCallback = () -> {
+                if (webView == null) {
+                    finish();
+                    return;
+                }
+                webView.evaluateJavascript(
+                        "(window.__noonariBackPressed && window.__noonariBackPressed()) ? 'handled' : 'exit'",
+                        result -> {
+                            if (!"\"handled\"".equals(result)) {
+                                finish();
+                            }
+                        }
+                );
+            };
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                    OnBackInvokedDispatcher.PRIORITY_DEFAULT,
+                    backInvokedCallback
+            );
+        }
     }
 
     private void applySystemBarTheme(boolean light) {
         int color = Color.parseColor(light ? "#F3F7FA" : "#0B1220");
         Window window = getWindow();
-        window.setStatusBarColor(color);
-        window.setNavigationBarColor(color);
+        if (rootLayout != null) {
+            rootLayout.setBackgroundColor(color);
+        }
+        // On Android 15–17 edge-to-edge is enforced; rootLayout background paints behind transparent bars.
+        if (Build.VERSION.SDK_INT < 35) {
+            window.setStatusBarColor(color);
+            window.setNavigationBarColor(color);
+        }
         if (webView != null) {
             webView.setBackgroundColor(color);
         }
@@ -174,7 +213,7 @@ public class MainActivity extends Activity implements VoiceHelper.Listener {
 
     private boolean isAllowedBackendUrl(String urlStr) {
         if (urlStr == null) return false;
-        String lower = urlStr.toLowerCase();
+        String lower = urlStr.toLowerCase(Locale.ROOT);
         return lower.startsWith("https://")
                 || lower.startsWith("http://localhost")
                 || lower.startsWith("http://127.0.0.1")
@@ -240,8 +279,32 @@ public class MainActivity extends Activity implements VoiceHelper.Listener {
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        if (webView != null) webView.onResume();
+    }
+
+    @Override
+    protected void onPause() {
+        if (webView != null) webView.onPause();
+        super.onPause();
+    }
+
+    @Override
+    protected void onStop() {
+        // Respect Android 17 background audio hardening by stopping active voice/TTS when backgrounded
+        if (voiceHelper != null) {
+            voiceHelper.stopSpeaking();
+            voiceHelper.stopListening();
+        }
+        super.onStop();
+    }
+
+    @Override
     @SuppressWarnings("deprecation")
+    @SuppressLint("GestureBackNavigation")
     public void onBackPressed() {
+        // Fallback for Android 7.0–12 (API 24–32)
         if (webView != null) {
             webView.evaluateJavascript(
                     "(window.__noonariBackPressed && window.__noonariBackPressed()) ? 'handled' : 'exit'",
@@ -258,6 +321,12 @@ public class MainActivity extends Activity implements VoiceHelper.Listener {
 
     @Override
     protected void onDestroy() {
+        if (Build.VERSION.SDK_INT >= 33 && backInvokedCallback != null) {
+            try {
+                getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(backInvokedCallback);
+            } catch (Exception ignored) {}
+            backInvokedCallback = null;
+        }
         if (voiceHelper != null) voiceHelper.release();
         if (networkExecutor != null) networkExecutor.shutdownNow();
         if (webView != null) {
@@ -353,7 +422,7 @@ public class MainActivity extends Activity implements VoiceHelper.Listener {
                 try {
                     URL url = new URL(urlStr);
                     conn = (HttpURLConnection) url.openConnection();
-                    conn.setRequestMethod(method == null ? "GET" : method.toUpperCase());
+                    conn.setRequestMethod(method == null ? "GET" : method.toUpperCase(Locale.ROOT));
                     conn.setConnectTimeout(20000);
                     conn.setReadTimeout(60000);
                     conn.setRequestProperty("Accept", "application/json");

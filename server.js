@@ -432,7 +432,7 @@ function createServer({ answerFn = answer } = {}) {
         ok: true,
         service: 'Noonari AI',
         tagline: 'Har Insaan Ke Liye AI',
-        version: '2.0.0',
+        version: '2.1.0',
         providers: {
           gemini: Boolean(GEMINI_KEY),
           groq: Boolean(GROQ_KEY),
