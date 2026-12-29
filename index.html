@@ -2051,8 +2051,10 @@ footer {
       var p = res.data.providers || {};
       var active = [];
       if (p.gemini) active.push('Gemini ✅');
-      if (p.groq) active.push('Groq ✅');
-      if (p.openrouter) active.push('OpenRouter ✅');
+      var names = { groq: 'Groq', cloudflare: 'Cloudflare', zai: 'Z.ai', openrouter: 'OpenRouter', nvidia: 'NVIDIA', cohere: 'Cohere', huggingface: 'Hugging Face' };
+      Object.keys(names).forEach(function (id) {
+        if (p[id]) active.push(names[id] + ' ✅');
+      });
       $('statusDot').className = res.data.anyProviderConfigured ? 'status-dot ok' : 'status-dot';
       if (showBox) {
         box.textContent = 'Connected! ' + (res.data.service || 'Noonari AI') + ' v' + (res.data.version || '2.0') +

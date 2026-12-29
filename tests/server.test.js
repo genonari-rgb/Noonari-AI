@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { createServer, buildSystemInstruction, normalizeAttachment } = require('../server.js');
+const { createServer, buildSystemInstruction, normalizeAttachment, tryProviders } = require('../server.js');
 
 async function withServer(answerFn, fn) {
   const server = createServer({ answerFn });
@@ -158,4 +158,27 @@ test('index.html has no v1 regressions and supports all required features', () =
   }
   const synced = fs.readFileSync(path.join(__dirname, '..', 'android', 'app', 'src', 'main', 'assets', 'index.html'), 'utf8');
   assert.equal(synced, html, 'Android assets/index.html is out of sync — run npm run sync-assets');
+});
+
+test('tryProviders skips failing providers and never leaks upstream error text', async () => {
+  const fail = (status) => async () => {
+    throw Object.assign(new Error('secret upstream detail'), { status });
+  };
+  const out = await tryProviders([['A', fail(401)], ['B', fail(404)], ['C', async () => 'hi']]);
+  assert.deepEqual(out, { reply: 'hi', provider: 'C' });
+  await assert.rejects(tryProviders([['A', fail(429)]]), (e) => e.status === 429 && !e.message.includes('secret'));
+  await assert.rejects(tryProviders([['A', fail(401)]]), (e) => e.status === 502 && !e.message.includes('secret'));
+});
+
+test('getClientIp ignores forged X-Forwarded-For on Railway', () => {
+  const before = { env: process.env.RAILWAY_ENVIRONMENT_ID };
+  process.env.RAILWAY_ENVIRONMENT_ID = 'test';
+  const { execFileSync } = require('node:child_process');
+  const ip = execFileSync(process.execPath, ['-e', `
+    const { getClientIp } = require('./server.js');
+    process.stdout.write(getClientIp({ headers: { 'x-forwarded-for': '6.6.6.6', 'x-real-ip': '1.2.3.4' }, socket: {} }));
+  `], { cwd: path.join(__dirname, '..'), env: { ...process.env, TRUST_PROXY: 'true' } }).toString();
+  if (before.env === undefined) delete process.env.RAILWAY_ENVIRONMENT_ID;
+  else process.env.RAILWAY_ENVIRONMENT_ID = before.env;
+  assert.equal(ip, '1.2.3.4');
 });
