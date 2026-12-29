@@ -17,8 +17,8 @@ android {
         applicationId "com.noonari.ai"
         minSdk 24
         targetSdk 37
-        versionCode 3
-        versionName "2.1.0"
+        versionCode 4
+        versionName "2.2.0"
         // Optional default backend URL passed via -PnoonariBackendUrl or NOONARI_BACKEND_URL env var (never an API key!)
         def defaultBackendUrl = (project.findProperty("noonariBackendUrl") ?: System.getenv("NOONARI_BACKEND_URL") ?: "").toString()
         buildConfigField "String", "DEFAULT_BACKEND_URL", "\"${defaultBackendUrl.replace('"', '')}\""

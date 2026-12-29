@@ -1,6 +1,6 @@
 {
   "name": "noonari-ai",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Noonari AI — Har Insaan Ke Liye AI (Android app + PWA + secure API gateway)",
   "main": "server.js",
   "private": true,

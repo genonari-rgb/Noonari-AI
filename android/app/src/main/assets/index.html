@@ -862,6 +862,156 @@ footer {
   .welcome { padding: 24px; }
   .welcome h2 { font-size: 27px; }
 }
+
+/* Creator Studio (Free YouTube Automation & TikTok Tools) */
+.creator-banner {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 15px;
+  border: 1px solid var(--accent);
+  background: linear-gradient(135deg, rgba(99, 214, 177, 0.14), rgba(22, 139, 128, 0.08));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.creator-banner strong { display: block; font-size: 13.5px; }
+.creator-banner small { display: block; font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+.creator-sheet { max-height: 92vh; }
+.tab-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+  background: var(--panel3);
+  padding: 4px;
+  border-radius: 12px;
+}
+.tab-btn {
+  flex: 1;
+  padding: 9px 10px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.tab-btn.active {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+.creator-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+@media (max-width: 360px) {
+  .creator-grid { grid-template-columns: 1fr; }
+}
+.creator-card {
+  text-align: start;
+  padding: 11px;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  background: var(--panel3);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.creator-card:active { transform: scale(0.97); border-color: var(--accent); }
+.creator-card strong { font-size: 13px; color: var(--text); }
+.creator-card small { font-size: 11px; color: var(--muted); line-height: 1.35; }
+.cat-row {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+  scrollbar-width: none;
+}
+.cat-row::-webkit-scrollbar { display: none; }
+.cat-chip {
+  white-space: nowrap;
+  padding: 6px 11px;
+  border-radius: 16px;
+  font-size: 11.5px;
+  border: 1px solid var(--line);
+  background: var(--panel3);
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.cat-chip.active {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+.tool-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tool-card {
+  padding: 11px 12px;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.tool-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.tool-head strong { font-size: 13.5px; }
+.tool-tag {
+  font-size: 10.5px;
+  padding: 2px 7px;
+  border-radius: 8px;
+  background: rgba(99, 214, 177, 0.16);
+  color: var(--accent);
+  white-space: nowrap;
+  font-weight: 600;
+}
+.tool-card p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.45; }
+.tool-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+}
+.tool-limit { font-size: 10.5px; color: var(--warn-text); }
+.tool-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.honest-note {
+  margin-top: 10px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: var(--warn-bg);
+  border: 1px solid rgba(214, 187, 124, 0.28);
+  color: var(--warn-text);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
 </style>
 </head>
 <body>
@@ -874,6 +1024,7 @@ footer {
       <p id="appTagline"><span class="status-dot" id="statusDot"></span>Har Insaan Ke Liye AI</p>
     </div>
     <div class="header-actions">
+      <button class="iconbtn" id="creatorBtn" aria-label="Free Creator Studio" title="YouTube &amp; TikTok Tools">🎬</button>
       <button class="iconbtn" id="voiceChatBtn" aria-label="Voice chat" title="Voice Chat">🎧</button>
       <button class="iconbtn" id="themeBtn" aria-label="Toggle theme" title="Theme">☀</button>
       <button class="iconbtn" id="settingsBtn" aria-label="Settings" title="Settings">⚙</button>
@@ -881,28 +1032,36 @@ footer {
   </header>
 
   <nav class="langbar" id="langBar" aria-label="Language selector">
-    <button class="langpill active" data-lang="roman-ur">Roman Urdu</button>
-    <button class="langpill" data-lang="ur">اردو</button>
+    <button class="langpill active" data-lang="ur">اردو</button>
     <button class="langpill" data-lang="skr">سرائیکی</button>
+    <button class="langpill" data-lang="roman-ur">Roman Urdu</button>
     <button class="langpill" data-lang="en">English</button>
   </nav>
 
   <main>
     <section class="welcome" id="welcome">
-      <h2 id="welcomeTitle">Assalam-o-Alaikum! 👋</h2>
-      <p id="welcomeDesc">Main Noonari AI hoon — Har Insaan Ke Liye AI. Urdu, Roman Urdu, Saraiki ya English mein sawal poochein, awaz mein baat karein, ya PDF aur documents samjhein.</p>
+      <h2 id="welcomeTitle">السلام علیکم! 👋</h2>
+      <p id="welcomeDesc">میں نوناری اے آئی ہوں — ہر انسان کے لیے اے آئی۔ اردو، رومن اردو، سرائیکی یا انگلش میں سوال پوچھیں، آواز میں بات کریں، یا پی ڈی ایف اور دستاویزات سمجھیں۔</p>
+      <div class="creator-banner" id="creatorBanner">
+        <div>
+          <strong id="creatorBannerTitle">🎬 مفت یوٹیوب اور ٹک ٹاک کریئٹر اسٹوڈیو</strong>
+          <small id="creatorBannerDesc">بغیر پیسے خرچ کیے اسکرپٹ، ہُکس، تھمب نیل پرامپٹس اور تمام مفت ویڈیو ٹولز کے لنکس</small>
+        </div>
+        <button class="small-btn" id="openCreatorBannerBtn">کھولیں</button>
+      </div>
       <div class="chips" id="promptChips"></div>
       <div class="feature-row">
         <span class="fbadge">🤖 Gemini AI</span>
+        <span class="fbadge">🎬 YouTube / TikTok</span>
         <span class="fbadge">🎙 Voice Chat</span>
         <span class="fbadge">📄 PDF &amp; Docs</span>
         <span class="fbadge">💬 4 Languages</span>
         <span class="fbadge">🌙 Dark / Light</span>
       </div>
       <div class="notice" id="setupNotice">
-        <span id="setupNoticeText">Secure backend: API keys server par rakhi jati hain, phone app ke andar kabhi nahi.</span>
+        <span id="setupNoticeText">محفوظ موڈ: API کیز سرور پر محفوظ ہیں۔ چیٹ ہسٹری صرف اس فون پر رہتی ہے۔</span>
         <div class="notice-actions" id="setupNoticeAction" style="display:none">
-          <button class="small-btn" id="openServerSetupBtn">Backend URL set karein</button>
+          <button class="small-btn" id="openServerSetupBtn">سرور URL سیٹ کریں</button>
         </div>
       </div>
     </section>
@@ -922,13 +1081,13 @@ footer {
     <div class="composebox">
       <button class="cbtn" id="attachBtn" aria-label="Attach PDF or document" title="Attach file">📎</button>
       <input type="file" id="fileInput" style="display:none" accept=".pdf,.txt,.md,.csv,.json,.html,image/jpeg,image/png,image/webp">
-      <textarea id="prompt" rows="1" placeholder="Yahan apna sawal likhein..." aria-label="Message"></textarea>
+      <textarea id="prompt" rows="1" placeholder="یہاں اپنا سوال لکھیں..." aria-label="Message"></textarea>
       <button class="cbtn" id="micBtn" aria-label="Voice input" title="Voice input">🎙</button>
       <button class="send" id="sendBtn" aria-label="Send">➤</button>
     </div>
 
     <div class="tools">
-      <span id="composerHint">Mic se bolein · 📎 PDF/Docs</span>
+      <span id="composerHint">مائیک سے بولیں · 📎 پی ڈی ایف / فائل</span>
       <div>
         <button class="textbtn accent" id="newChatInline">+ New chat</button>
         <button class="textbtn" id="clearBtn">Clear</button>
@@ -936,7 +1095,7 @@ footer {
     </div>
   </div>
 
-  <footer>Noonari AI · Har Insaan Ke Liye AI · v2.1</footer>
+  <footer>Noonari AI · Har Insaan Ke Liye AI · v2.2</footer>
 </div>
 
 <!-- History Drawer -->
@@ -954,6 +1113,69 @@ footer {
     <button class="textbtn" id="clearAllBtn" style="color:var(--danger)">Sab delete</button>
   </div>
 </aside>
+
+<!-- Free Creator Studio Modal (YouTube Automation & TikTok) -->
+<div class="modal" id="creatorModal" aria-label="Free Creator Studio">
+  <div class="sheet creator-sheet">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px">
+      <h3 id="creatorModalTitle" style="margin:0">🎬 مفت کریئٹر اسٹوڈیو</h3>
+      <button class="iconbtn" id="creatorCloseBtn" aria-label="Close creator studio">✕</button>
+    </div>
+
+    <div class="tab-row">
+      <button class="tab-btn active" id="tabGeneratorsBtn">AI ویڈیو ٹولز</button>
+      <button class="tab-btn" id="tabDirectoryBtn">مفت ایپس اور ویب سائٹس</button>
+    </div>
+
+    <!-- Tab 1: Built-in Free AI Generators -->
+    <div id="creatorGeneratorsPane">
+      <div class="field">
+        <label id="lblCreatorTopic">ویڈیو کا موضوع (Topic / Niche)</label>
+        <input type="text" id="creatorTopicInput" placeholder="مثلاً: اسلامی واقعات، سائنس فیکٹس، صحت کے ٹپس، موبائل سے کمائی...">
+      </div>
+
+      <div class="two-col">
+        <div class="field">
+          <label id="lblCreatorPlatform">پلیٹ فارم</label>
+          <select id="creatorPlatformSelect">
+            <option value="YouTube Shorts">YouTube Shorts</option>
+            <option value="YouTube Long Video">YouTube Long Video</option>
+            <option value="TikTok">TikTok</option>
+            <option value="Instagram Reels">Instagram Reels</option>
+          </select>
+        </div>
+        <div class="field">
+          <label id="lblCreatorDuration">ویڈیو کی لمبائی</label>
+          <select id="creatorDurationSelect">
+            <option value="30 seconds">30 سیکنڈ</option>
+            <option value="60 seconds" selected>60 سیکنڈ</option>
+            <option value="3-5 minutes">3–5 منٹ</option>
+            <option value="8-10 minutes">8–10 منٹ</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="creator-grid" id="creatorCardsGrid"></div>
+
+      <div class="honest-note" id="creatorPolicyNote">
+        ⚠️ اہم مشورہ: صرف کاپی پیسٹ یا ایک جیسی AI ویڈیوز سے یوٹیوب مونیٹائزیشن بند ہو سکتی ہے۔ ہمیشہ اپنی آواز، اپنے خیالات یا اصل ایڈیٹنگ ضرور شامل کریں۔ کمائی کی کوئی جھوٹی گارنٹی نہیں — مستقل محنت اور معیاری مواد ضروری ہے۔
+      </div>
+    </div>
+
+    <!-- Tab 2: Verified Free Tools Directory -->
+    <div id="creatorDirectoryPane" style="display:none">
+      <input class="search-input" id="toolSearchInput" type="text" placeholder="مفت ٹول تلاش کریں (مثلاً editing, music, voice)...">
+      <div class="cat-row" id="toolCatRow"></div>
+      <div class="tool-list" id="freeToolsList"></div>
+      <div class="sheet-actions" style="margin-top:12px">
+        <button class="btn-secondary" id="shareFreeToolsBtn">↗ تمام لنکس شیئر کریں</button>
+      </div>
+      <div class="honest-note" id="creatorLimitsNote">
+        ℹ️ فری پلانز، روزانہ کے کریڈٹس، واٹرمارک اور ملکی دستیابی وقت کے ساتھ بدل سکتی ہے۔ استعمال سے پہلے متعلقہ ویب سائٹ یا ایپ کی شرائط چیک کر لیں۔
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- Settings Modal -->
 <div class="modal" id="modal">
@@ -1256,7 +1478,7 @@ footer {
   // Settings
   var defaultSettings = {
     theme: 'dark',
-    language: 'roman-ur',
+    language: 'ur',
     serverUrl: '',
     accessToken: '',
     autoSpeak: false,
@@ -1453,6 +1675,7 @@ footer {
     renderAttachmentQuickActions();
     updateStatusNotice();
     renderHistoryList();
+    if (typeof applyCreatorLanguage === 'function') applyCreatorLanguage();
   }
 
   function autoResizeInput() {
@@ -1921,7 +2144,7 @@ footer {
   }
 
   // Send message (fixes v1 bug where role:'bot' was dropped from history!)
-  function sendMessage(customText) {
+  function sendMessage(customText, mode) {
     if (isSending) return;
     var rawText = (typeof customText === 'string') ? customText.trim() : $('prompt').value.trim();
     var att = pendingAttachment;
@@ -1972,6 +2195,7 @@ footer {
       messages: historyPayload,
       language: settings.language
     };
+    if (mode === 'creator') payload.mode = 'creator';
     if (att) {
       payload.attachment = {
         name: att.name,
@@ -2377,10 +2601,504 @@ footer {
     checkServerHealth(false);
   });
 
+  // ===== FREE CREATOR STUDIO (YouTube Automation & TikTok) =====
+  var selectedToolCategory = 'all';
+
+  var CREATOR_UI = {
+    'ur': {
+      dir: 'rtl',
+      bannerTitle: '🎬 مفت یوٹیوب اور ٹک ٹاک کریئٹر اسٹوڈیو',
+      bannerDesc: 'بغیر پیسے خرچ کیے اسکرپٹ، ہُکس، تھمب نیل پرامپٹس اور تمام مفت ویڈیو ٹولز کے لنکس',
+      bannerBtn: 'کھولیں',
+      modalTitle: '🎬 مفت کریئٹر اسٹوڈیو',
+      tabGen: 'AI ویڈیو ٹولز',
+      tabDir: 'مفت ایپس اور ویب سائٹس',
+      lblTopic: 'ویڈیو کا موضوع (Topic / Niche)',
+      topicPlaceholder: 'مثلاً: اسلامی واقعات، سائنس فیکٹس، صحت کے ٹپس، موبائل سے کمائی...',
+      lblPlatform: 'پلیٹ فارم',
+      lblDuration: 'ویڈیو کی لمبائی',
+      searchTool: 'مفت ٹول تلاش کریں (مثلاً video, voice, music)...',
+      shareBtn: '↗ تمام لنکس شیئر کریں',
+      openBtn: 'کھولیں ↗',
+      policyNote: '⚠️ اہم مشورہ: صرف کاپی پیسٹ یا ایک جیسی AI ویڈیوز سے یوٹیوب مونیٹائزیشن بند ہو سکتی ہے۔ ہمیشہ اپنی آواز، اپنے خیالات یا اصل ایڈیٹنگ ضرور شامل کریں۔ کمائی کی کوئی جھوٹی گارنٹی نہیں — مستقل محنت اور معیاری مواد ضروری ہے۔',
+      limitsNote: 'ℹ️ فری پلانز، روزانہ کے کریڈٹس، واٹرمارک اور ملکی دستیابی وقت کے ساتھ بدل سکتی ہے۔ استعمال سے پہلے متعلقہ ویب سائٹ یا ایپ کی شرائط چیک کر لیں۔',
+      cats: { all: 'سب', edit: 'ایڈیٹنگ', ai: 'AI ویڈیو/امیج', stock: 'اسٹاک اور میوزک', design: 'تھمب نیل/آڈیو', research: 'ریسرچ' },
+      cards: [
+        ['script', '🎬 مکمل ویڈیو اسکرپٹ', 'ہُک + سین + وائس اوور + CTA'],
+        ['seo', '🔥 ٹائٹل اور ہیش ٹیگز', 'سرچ کے لیے بہترین عنوان اور ڈسکرپشن'],
+        ['prompts', '🖼 امیج اور تھمب نیل پرامپٹس', 'مفت AI امیج ٹولز کے لیے تیار پرامپٹس'],
+        ['hooks', '⚡ 10 زبردست ہُکس', 'پہلے 3 سیکنڈ میں ناظرین کو روکنے کے جملے'],
+        ['ideas', '💡 15 ویڈیو آئیڈیاز', 'فیس لیس اور معلوماتی چینل کے لیے آئیڈیاز'],
+        ['voiceover', '🎙 وائس اوور اسکرپٹ', 'قدرتی انداز میں بولنے کی اسکرپٹ (TTS میں سنیں)'],
+        ['plan', '📈 30 دن کا گروتھ پلان', 'صرف موبائل سے صفر بجٹ میں شروع کرنے کا منصوبہ'],
+        ['translate', '🌐 ترجمہ اور آسان بنائیں', 'اسکرپٹ کو اردو / سرائیکی / انگلش میں ڈھالیں']
+      ]
+    },
+    'skr': {
+      dir: 'rtl',
+      bannerTitle: '🎬 مفت یوٹیوب تے ٹک ٹاک کریئٹر اسٹوڈیو',
+      bannerDesc: 'بغیر پیسے خرچ کیتے اسکرپٹ، ہُکس، تھمب نیل پرامپٹس تے سارے مفت ٹولز دے لنک',
+      bannerBtn: 'کھولو',
+      modalTitle: '🎬 مفت کریئٹر اسٹوڈیو',
+      tabGen: 'AI ویڈیو ٹولز',
+      tabDir: 'مفت ایپس تے ویب سائٹس',
+      lblTopic: 'ویڈیو دا موضوع (Topic)',
+      topicPlaceholder: 'مثلاً: اسلامی واقعات، سرائیکی قصے، سائنس فیکٹس، موبائل نال ہنر...',
+      lblPlatform: 'پلیٹ فارم',
+      lblDuration: 'ویڈیو دی لمبائی',
+      searchTool: 'مفت ٹول لبھو...',
+      shareBtn: '↗ سارے لنک شیئر کرو',
+      openBtn: 'کھولو ↗',
+      policyNote: '⚠️ اہم گالھ: صرف کاپی پیسٹ یا ہکو جہیں AI ویڈیوز نال مونیٹائزیشن بند تھی سڳدی ہے۔ ہمیشہ اپنی آواز تے اصل ایڈیٹنگ شامل کرو۔',
+      limitsNote: 'ℹ️ فری پلان، کریڈٹس تے واٹرمارک ویلے نال بدل سڳدے ہن۔ استعمال توں پہلے چیک کر گھنو۔',
+      cats: { all: 'سب', edit: 'ایڈیٹنگ', ai: 'AI ویڈیو/امیج', stock: 'اسٹاک/میوزک', design: 'تھمب نیل/آڈیو', research: 'ریسرچ' },
+      cards: [
+        ['script', '🎬 مکمل ویڈیو اسکرپٹ', 'ہُک + سین + وائس اوور'],
+        ['seo', '🔥 ٹائٹل تے ہیش ٹیگز', 'سرچ کیتے سوہݨے عنوان'],
+        ['prompts', '🖼 تھمب نیل / امیج پرامپٹس', 'مفت امیج ٹولز کیتے پرامپٹس'],
+        ['hooks', '⚡ 10 زبردست ہُکس', 'پہلے 3 سیکنڈ کیتے گالھیں'],
+        ['ideas', '💡 15 ویڈیو آئیڈیاز', 'معلوماتی چینل کیتے آئیڈیاز'],
+        ['voiceover', '🎙 وائس اوور اسکرپٹ', 'آواز ریکارڈ کرن کیتے اسکرپٹ'],
+        ['plan', '📈 30 ݙینہاں دا پلان', 'صرف موبائل نال شروع کرن دا منصوبہ'],
+        ['translate', '🌐 ترجمہ کرو', 'سرائیکی / اردو / انگلش وچ بدلو']
+      ]
+    },
+    'roman-ur': {
+      dir: 'ltr',
+      bannerTitle: '🎬 Free YouTube & TikTok Creator Studio',
+      bannerDesc: 'Bina paise kharch kiye script, hooks, thumbnail prompts aur free video tools ke links',
+      bannerBtn: 'Open',
+      modalTitle: '🎬 Free Creator Studio',
+      tabGen: 'AI Video Tools',
+      tabDir: 'Free Apps & Sites',
+      lblTopic: 'Video ka Topic / Niche',
+      topicPlaceholder: 'e.g. Islamic stories, science facts, cooking tips, study motivation...',
+      lblPlatform: 'Platform',
+      lblDuration: 'Duration',
+      searchTool: 'Free tool search karein (e.g. video, voice, music)...',
+      shareBtn: '↗ Share all links',
+      openBtn: 'Open ↗',
+      policyNote: '⚠️ Zaroori baat: Sirf copy-paste ya ek jaisi AI videos se YouTube monetization band ho sakti hai. Hamesha apni awaz, apne khayalat aur original editing shamil karein.',
+      limitsNote: 'ℹ️ Free plans, daily credits, watermarks aur country availability waqt ke sath badal sakti hain.',
+      cats: { all: 'All', edit: 'Editing', ai: 'AI Video/Image', stock: 'Stock & Music', design: 'Thumbnail/Audio', research: 'Research' },
+      cards: [
+        ['script', '🎬 Full Video Script', 'Hook + Scenes + Voiceover + CTA'],
+        ['seo', '🔥 Titles & Hashtags', 'SEO titles, description & tags'],
+        ['prompts', '🖼 Image / Thumbnail Prompts', 'Ready for free AI image tools'],
+        ['hooks', '⚡ 10 Viral Hooks', 'First 3 seconds scroll-stoppers'],
+        ['ideas', '💡 15 Video Ideas', 'Faceless & educational ideas'],
+        ['voiceover', '🎙 Voiceover Script', 'Natural narration (listen with TTS)'],
+        ['plan', '📈 30-Day Growth Plan', 'Phone-only, zero-budget roadmap'],
+        ['translate', '🌐 Translate & Simplify', 'English ↔ Urdu / Saraiki / Roman']
+      ]
+    },
+    'en': {
+      dir: 'ltr',
+      bannerTitle: '🎬 Free YouTube & TikTok Creator Studio',
+      bannerDesc: 'Zero-cost scripts, hooks, thumbnail prompts & curated free video tools',
+      bannerBtn: 'Open',
+      modalTitle: '🎬 Free Creator Studio',
+      tabGen: 'AI Video Tools',
+      tabDir: 'Free Apps & Sites',
+      lblTopic: 'Video Topic / Niche',
+      topicPlaceholder: 'e.g. history facts, Islamic stories, tutorials, study tips...',
+      lblPlatform: 'Platform',
+      lblDuration: 'Duration',
+      searchTool: 'Search free tools (video, music, voice)...',
+      shareBtn: '↗ Share all links',
+      openBtn: 'Open ↗',
+      policyNote: '⚠️ Important: Repetitive copy-paste AI videos can lose monetization. Always add your own voice, local insight, or original editing. No fake earning guarantees.',
+      limitsNote: 'ℹ️ Free plans, daily credits, watermarks, and country availability change over time. Check each provider before publishing.',
+      cats: { all: 'All', edit: 'Editing', ai: 'AI Video/Image', stock: 'Stock & Music', design: 'Thumbnail/Audio', research: 'Research' },
+      cards: [
+        ['script', '🎬 Full Video Script', 'Hook + Scenes + Voiceover + CTA'],
+        ['seo', '🔥 Titles & Hashtags', 'SEO title, description & tags'],
+        ['prompts', '🖼 Image / Thumbnail Prompts', 'Ready for free AI image tools'],
+        ['hooks', '⚡ 10 Opening Hooks', 'First 3 seconds attention lines'],
+        ['ideas', '💡 15 Video Ideas', 'Original faceless & learning ideas'],
+        ['voiceover', '🎙 Voiceover Script', 'Natural narration (test via TTS)'],
+        ['plan', '📈 30-Day Growth Plan', 'Phone-only zero-budget plan'],
+        ['translate', '🌐 Translate & Simplify', 'Urdu / Saraiki / Roman / English']
+      ]
+    }
+  };
+
+  var FREE_TOOLS = [
+    {
+      name: 'YouTube Create',
+      cat: 'edit',
+      badge: 'Android · Google',
+      url: 'https://play.google.com/store/apps/details?id=com.google.android.apps.youtube.producer',
+      ur: 'یوٹیوب کی اپنی مفت ایڈیٹنگ ایپ: آٹو کیپشن، آواز صاف کرنا، ٹرم اور براہ راست اپ لوڈ۔',
+      en: 'Official free YouTube mobile editor with auto-captions, audio cleanup, and direct upload.',
+      limitUr: 'مفت · واٹرمارک نہیں (ملک کے حساب سے دستیابی چیک کریں)',
+      limitEn: 'Free · No watermark (check country availability)'
+    },
+    {
+      name: 'VN Video Editor',
+      cat: 'edit',
+      badge: 'Android / PC',
+      url: 'https://play.google.com/store/apps/details?id=com.frontrow.vlog',
+      ur: 'ٹک ٹاک، شارٹس اور لمبی ویڈیوز کے لیے طاقتور ملٹی ٹریک ایڈیٹر — سادہ ایکسپورٹ پر واٹرمارک نہیں۔',
+      en: 'Multi-track mobile & desktop editor for TikTok, Shorts & YouTube with no watermark on standard exports.',
+      limitUr: 'فری ورژن · پریمیم ٹیمپلیٹس الگ',
+      limitEn: 'Free core · Optional paid assets'
+    },
+    {
+      name: 'CapCut',
+      cat: 'edit',
+      badge: 'Android / Web',
+      url: 'https://www.capcut.com',
+      ur: 'مشہور موبائل ویڈیو ایڈیٹر: صرف فری ایفیکٹس استعمال کریں اور آخر کا لوگو کلپ ہٹا دیں۔',
+      en: 'Popular editor for short-form video. Avoid Pro-tagged items and delete the ending logo clip.',
+      limitUr: 'فری پلان · Pro اثرات سے بچیں، میوزک لائسنس چیک کریں',
+      limitEn: 'Free tier · Avoid Pro tags & check music rights'
+    },
+    {
+      name: 'Instagram Edits',
+      cat: 'edit',
+      badge: 'Android · Reels',
+      url: 'https://about.instagram.com/blog/announcements/introducing-edits-app',
+      ur: 'ریلز اور عمودی ویڈیوز کے لیے میٹا کی مفت موبائل ایڈیٹنگ ایپ۔',
+      en: 'Free mobile video editor designed for vertical Reels & short-form content.',
+      limitUr: 'مفت · موبائل کے لیے',
+      limitEn: 'Free · Phone-first'
+    },
+    {
+      name: 'Shotcut',
+      cat: 'edit',
+      badge: 'PC · Open Source',
+      url: 'https://www.shotcut.org',
+      ur: 'کمپیوٹر پر 100% مفت، اوپن سورس اور بغیر اکاؤنٹ/واٹرمارک ویڈیو ایڈیٹر۔',
+      en: '100% free open-source desktop video editor — no account, no watermark.',
+      limitUr: 'مکمل مفت · PC / Mac / Linux',
+      limitEn: 'Completely free · Desktop'
+    },
+    {
+      name: 'DaVinci Resolve',
+      cat: 'edit',
+      badge: 'PC · Pro Free',
+      url: 'https://www.blackmagicdesign.com/products/davinciresolve',
+      ur: 'اگر آپ کے پاس اچھا کمپیوٹر ہے تو پروفیشنل ایڈیٹنگ اور کلر گریڈنگ کے لیے بہترین فری سافٹ ویئر۔',
+      en: 'Studio-grade free desktop editor and color grading suite.',
+      limitUr: 'فری ورژن · بھاری PC درکار',
+      limitEn: 'Free edition · Needs capable PC'
+    },
+    {
+      name: 'Google Flow (Veo)',
+      cat: 'ai',
+      badge: 'AI Video · Web',
+      url: 'https://labs.google/fx/tools/flow',
+      ur: 'گوگل کا AI ویڈیو ٹول: روزانہ محدود مفت کریڈٹس سے مختصر ویڈیو کلپس بنائیں۔',
+      en: 'Google AI filmmaking tool offering limited daily free credits for short Veo clips.',
+      limitUr: 'روزانہ محدود کریڈٹس · ملکی دستیابی اور پلان چیک کریں',
+      limitEn: 'Limited daily credits · Check region & quota'
+    },
+    {
+      name: 'Google AI Studio',
+      cat: 'ai',
+      badge: 'AI Prompts · Free Tier',
+      url: 'https://aistudio.google.com',
+      ur: 'اسکرپٹس، آئیڈیاز اور ملٹی ماڈل پرامپٹس کے لیے گوگل کا آفیشل فری ٹئیر پلیٹ فارم۔',
+      en: 'Official Google platform to experiment with Gemini scripts, ideas, and prompts.',
+      limitUr: 'فری ٹئیر کی حدیں لاگو ہوتی ہیں',
+      limitEn: 'Free-tier quotas apply'
+    },
+    {
+      name: 'Dreamina',
+      cat: 'ai',
+      badge: 'AI Image/Video',
+      url: 'https://dreamina.capcut.com',
+      ur: 'تصویروں اور چھوٹے AI ویڈیو کلپس کے لیے روزانہ مفت کریڈٹس (اکاؤنٹ درکار)۔',
+      en: 'Free daily credits for AI images and short video generation (account required).',
+      limitUr: 'روزانہ محدود کریڈٹس · واٹرمارک/کمرشل استعمال چیک کریں',
+      limitEn: 'Limited daily credits · Check watermark/terms'
+    },
+    {
+      name: 'PixVerse',
+      cat: 'ai',
+      badge: 'AI Video',
+      url: 'https://app.pixverse.ai',
+      ur: 'ٹیکسٹ یا تصویر سے چھوٹی AI ویڈیوز بنانے کے لیے فری کریڈٹس۔',
+      en: 'Create short text-to-video or image-to-video clips with limited free credits.',
+      limitUr: 'فری کریڈٹ لمٹ · تبدیل ہو سکتی ہے',
+      limitEn: 'Limited free credits · Subject to change'
+    },
+    {
+      name: 'Bing Image Creator',
+      cat: 'ai',
+      badge: 'AI Images · Free',
+      url: 'https://www.bing.com/images/create',
+      ur: 'مائیکروسافٹ اکاؤنٹ کے ساتھ ویڈیو سینز اور تھمب نیل کے لیے مفت AI تصاویر بنائیں۔',
+      en: 'Generate free AI visuals and thumbnail backgrounds with a Microsoft account.',
+      limitUr: 'اکاؤنٹ درکار · فاسٹ کریڈٹ لمٹ',
+      limitEn: 'Account required · Fast-boost limits apply'
+    },
+    {
+      name: 'Pexels',
+      cat: 'stock',
+      badge: 'Free Stock Video',
+      url: 'https://www.pexels.com',
+      ur: 'فیس لیس یوٹیوب اور ٹک ٹاک کے لیے لاکھوں مفت HD ویڈیوز اور تصاویر۔',
+      en: 'Huge library of free HD stock videos and photos for faceless videos.',
+      limitUr: 'مفت · ہر کلپ کا لائسنس چیک کریں',
+      limitEn: 'Free · Check item license'
+    },
+    {
+      name: 'Pixabay',
+      cat: 'stock',
+      badge: 'Stock + Music + SFX',
+      url: 'https://pixabay.com',
+      ur: 'مفت ویڈیوز، تصاویر، بیک گراؤنڈ میوزک اور ساؤنڈ ایفیکٹس سب ایک جگہ۔',
+      en: 'Free stock footage, photos, illustrations, music, and sound effects.',
+      limitUr: 'مفت · کاپی رائٹ/کنٹینٹ آئی ڈی احتیاط رکھیں',
+      limitEn: 'Free · Watch for third-party content ID'
+    },
+    {
+      name: 'YouTube Audio Library',
+      cat: 'stock',
+      badge: 'Copyright-Safe Music',
+      url: 'https://studio.youtube.com',
+      ur: 'مونیٹائزڈ یوٹیوب چینلز کے لیے سب سے محفوظ اور 100% مفت میوزک اور ساؤنڈ ایفیکٹس۔',
+      en: 'Safest 100% free music & sound effects for monetized YouTube videos.',
+      limitUr: 'یوٹیوب اسٹوڈیو کے اندر مفت · کچھ ٹریکس میں کریڈٹ دیں',
+      limitEn: 'Free in YouTube Studio · Credit when required'
+    },
+    {
+      name: 'Canva Free',
+      cat: 'design',
+      badge: 'Thumbnails · Phone/Web',
+      url: 'https://www.canva.com',
+      ur: 'تھمب نیل، شارٹس کور اور سادہ کوٹ ویڈیوز کے لیے بہترین (صرف Free آئٹمز استعمال کریں)۔',
+      en: 'Great for thumbnails, Shorts covers, and quote videos (use free elements only).',
+      limitUr: 'فری پلان · Pro آئٹم سے واٹرمارک لگ سکتا ہے',
+      limitEn: 'Free tier · Paid elements add watermark'
+    },
+    {
+      name: 'Adobe Podcast Enhance',
+      cat: 'design',
+      badge: 'Free Voice Cleanup',
+      url: 'https://podcast.adobe.com/enhance',
+      ur: 'عام موبائل مائیک کی آواز کو شور ہٹا کر صاف اسٹوڈیو جیسا بنانے کا مفت ٹول۔',
+      en: 'Removes noise and echo from phone microphone recordings for clearer voiceovers.',
+      limitUr: 'مفت اکاؤنٹ درکار · روزانہ ٹائم لمٹ',
+      limitEn: 'Free account · Daily duration limit'
+    },
+    {
+      name: 'TikTok Creative Center',
+      cat: 'research',
+      badge: 'Free Trends & Hooks',
+      url: 'https://ads.tiktok.com/business/creativecenter/inspiration/popular/pc/en',
+      ur: 'ٹک ٹاک کے ٹرینڈنگ ٹاپکس، ہیش ٹیگز اور کامیاب ویڈیو آئیڈیاز مفت دیکھیں۔',
+      en: 'Free trend, hashtag, and popular hook research directly from TikTok.',
+      limitUr: 'مفت · ریسرچ اور آئیڈیاز کے لیے',
+      limitEn: 'Free · Research & inspiration'
+    }
+  ];
+
+  function getCreatorPack() {
+    return CREATOR_UI[settings.language] || CREATOR_UI['ur'];
+  }
+
+  function buildCreatorPrompt(kind) {
+    var topic = ($('creatorTopicInput').value || '').trim() || 'معلوماتی حقائق / daily helpful life tips';
+    var platform = $('creatorPlatformSelect').value || 'YouTube Shorts';
+    var duration = $('creatorDurationSelect').value || '60 seconds';
+
+    if (kind === 'script') {
+      return 'Write a complete, original ' + duration + ' video script for ' + platform + ' about: "' + topic + '". Include: 1) Strong 3-second hook, 2) Scene-by-scene table/bullets with exact voiceover lines and free Pexels/Pixabay stock visual suggestions, 3) Respectful call-to-action at the end, 4) One quick tip on making it original with my own voice.';
+    }
+    if (kind === 'seo') {
+      return 'For a ' + platform + ' video about "' + topic + '" (' + duration + '), generate: 1) 7 clickable honest titles, 2) SEO-friendly description, 3) 12 relevant hashtags and search keywords.';
+    }
+    if (kind === 'prompts') {
+      return 'For a ' + platform + ' video about "' + topic + '", write: 1) 6 detailed English AI image prompts (ready for free Bing Image Creator / Dreamina) matching each scene, 2) 2 strong YouTube/TikTok thumbnail concepts with short readable text overlays (2–4 words).';
+    }
+    if (kind === 'hooks') {
+      return 'Write 10 powerful, honest first-3-second opening hooks for ' + platform + ' videos about "' + topic + '" so viewers keep watching without clickbait.';
+    }
+    if (kind === 'ideas') {
+      return 'Give me 15 original, low-budget, phone-only ' + platform + ' video ideas around "' + topic + '" that can be made with free tools and my own voiceover or simple editing.';
+    }
+    if (kind === 'voiceover') {
+      return 'Write a smooth, natural-sounding ' + duration + ' voiceover script for ' + platform + ' about "' + topic + '" with [pause] markers so it is easy to record on a phone mic or listen with Noonari TTS.';
+    }
+    if (kind === 'plan') {
+      return 'Create a realistic 30-day beginner growth and earning preparation plan for ' + platform + ' in niche "' + topic + '" using ONLY an Android phone and free tools (no paid subscriptions, no fake income promises). Break it into weekly steps.';
+    }
+    return 'Simplify and adapt this video topic/script into clear, engaging spoken style for ' + platform + ' (' + duration + '): "' + topic + '". Keep sentences short for captions and phone voiceover.';
+  }
+
+  function renderCreatorCards() {
+    var cp = getCreatorPack();
+    var grid = $('creatorCardsGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    cp.cards.forEach(function (item) {
+      var btn = document.createElement('button');
+      btn.className = 'creator-card';
+      var st = document.createElement('strong');
+      st.textContent = item[1];
+      var sm = document.createElement('small');
+      sm.textContent = item[2];
+      btn.appendChild(st);
+      btn.appendChild(sm);
+      btn.addEventListener('click', function () {
+        var promptText = buildCreatorPrompt(item[0]);
+        closeCreatorModal();
+        sendMessage(promptText, 'creator');
+      });
+      grid.appendChild(btn);
+    });
+  }
+
+  function renderToolCategories() {
+    var cp = getCreatorPack();
+    var row = $('toolCatRow');
+    if (!row) return;
+    row.innerHTML = '';
+    Object.keys(cp.cats).forEach(function (key) {
+      var b = document.createElement('button');
+      b.className = 'cat-chip' + (selectedToolCategory === key ? ' active' : '');
+      b.textContent = cp.cats[key];
+      b.addEventListener('click', function () {
+        selectedToolCategory = key;
+        renderToolCategories();
+        renderFreeTools();
+      });
+      row.appendChild(b);
+    });
+  }
+
+  function renderFreeTools() {
+    var cp = getCreatorPack();
+    var list = $('freeToolsList');
+    if (!list) return;
+    var q = ($('toolSearchInput').value || '').trim().toLowerCase();
+    var isUrduScript = settings.language === 'ur' || settings.language === 'skr';
+    list.innerHTML = '';
+
+    var filtered = FREE_TOOLS.filter(function (tool) {
+      if (selectedToolCategory !== 'all' && tool.cat !== selectedToolCategory) return false;
+      if (!q) return true;
+      var hay = (tool.name + ' ' + tool.badge + ' ' + tool.ur + ' ' + tool.en + ' ' + tool.cat).toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+
+    if (!filtered.length) {
+      var empty = document.createElement('p');
+      empty.style.color = 'var(--muted)';
+      empty.style.fontSize = '13px';
+      empty.textContent = isUrduScript ? 'کوئی ٹول نہیں ملا۔' : 'No matching free tool found.';
+      list.appendChild(empty);
+      return;
+    }
+
+    filtered.forEach(function (tool) {
+      var card = document.createElement('div');
+      card.className = 'tool-card';
+
+      var head = document.createElement('div');
+      head.className = 'tool-head';
+      var title = document.createElement('strong');
+      title.textContent = tool.name;
+      var tag = document.createElement('span');
+      tag.className = 'tool-tag';
+      tag.textContent = tool.badge;
+      head.appendChild(title);
+      head.appendChild(tag);
+
+      var desc = document.createElement('p');
+      desc.textContent = isUrduScript ? tool.ur : tool.en;
+
+      var meta = document.createElement('div');
+      meta.className = 'tool-meta';
+      var lim = document.createElement('span');
+      lim.className = 'tool-limit';
+      lim.textContent = isUrduScript ? tool.limitUr : tool.limitEn;
+
+      var link = document.createElement('a');
+      link.className = 'tool-open';
+      link.href = tool.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = cp.openBtn;
+
+      meta.appendChild(lim);
+      meta.appendChild(link);
+      card.appendChild(head);
+      card.appendChild(desc);
+      card.appendChild(meta);
+      list.appendChild(card);
+    });
+  }
+
+  function applyCreatorLanguage() {
+    var cp = getCreatorPack();
+    var sheet = $('creatorModal').querySelector('.sheet');
+    if (sheet) sheet.dir = cp.dir;
+    $('creatorBanner').dir = cp.dir;
+    $('creatorBannerTitle').textContent = cp.bannerTitle;
+    $('creatorBannerDesc').textContent = cp.bannerDesc;
+    $('openCreatorBannerBtn').textContent = cp.bannerBtn;
+    $('creatorModalTitle').textContent = cp.modalTitle;
+    $('tabGeneratorsBtn').textContent = cp.tabGen;
+    $('tabDirectoryBtn').textContent = cp.tabDir;
+    $('lblCreatorTopic').textContent = cp.lblTopic;
+    $('creatorTopicInput').placeholder = cp.topicPlaceholder;
+    $('lblCreatorPlatform').textContent = cp.lblPlatform;
+    $('lblCreatorDuration').textContent = cp.lblDuration;
+    $('toolSearchInput').placeholder = cp.searchTool;
+    $('shareFreeToolsBtn').textContent = cp.shareBtn;
+    $('creatorPolicyNote').textContent = cp.policyNote;
+    $('creatorLimitsNote').textContent = cp.limitsNote;
+    renderCreatorCards();
+    renderToolCategories();
+    renderFreeTools();
+  }
+
+  function switchCreatorTab(tab) {
+    var isGen = tab === 'gen';
+    $('tabGeneratorsBtn').classList.toggle('active', isGen);
+    $('tabDirectoryBtn').classList.toggle('active', !isGen);
+    $('creatorGeneratorsPane').style.display = isGen ? 'block' : 'none';
+    $('creatorDirectoryPane').style.display = isGen ? 'none' : 'block';
+  }
+
+  function openCreatorModal(defaultTab) {
+    applyCreatorLanguage();
+    switchCreatorTab(defaultTab || 'gen');
+    $('creatorModal').classList.add('open');
+  }
+  function closeCreatorModal() {
+    $('creatorModal').classList.remove('open');
+  }
+
+  $('creatorBtn').addEventListener('click', function () { openCreatorModal('gen'); });
+  $('openCreatorBannerBtn').addEventListener('click', function () { openCreatorModal('gen'); });
+  $('creatorCloseBtn').addEventListener('click', closeCreatorModal);
+  $('creatorModal').addEventListener('click', function (e) { if (e.target === $('creatorModal')) closeCreatorModal(); });
+  $('tabGeneratorsBtn').addEventListener('click', function () { switchCreatorTab('gen'); });
+  $('tabDirectoryBtn').addEventListener('click', function () { switchCreatorTab('dir'); });
+  $('toolSearchInput').addEventListener('input', renderFreeTools);
+  $('shareFreeToolsBtn').addEventListener('click', function () {
+    var isUrduScript = settings.language === 'ur' || settings.language === 'skr';
+    var lines = ['Noonari AI — ' + (isUrduScript ? 'مفت یوٹیوب اور ٹک ٹاک ٹولز' : 'Free YouTube & TikTok Tools') + '\n'];
+    FREE_TOOLS.forEach(function (tool) {
+      lines.push('• ' + tool.name + ' (' + tool.badge + '): ' + tool.url);
+    });
+    lines.push('\n— Har Insaan Ke Liye AI');
+    shareText('Noonari AI Free Creator Tools', lines.join('\n'));
+  });
+
   // Back button hook for Android shell
   window.__noonariBackPressed = function () {
     if ($('voiceOverlay').classList.contains('open')) {
       $('voiceCloseBtn').click();
+      return true;
+    }
+    if ($('creatorModal').classList.contains('open')) {
+      closeCreatorModal();
       return true;
     }
     if ($('modal').classList.contains('open')) {

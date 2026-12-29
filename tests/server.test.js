@@ -16,12 +16,15 @@ async function withServer(answerFn, fn) {
   }
 }
 
-test('buildSystemInstruction supports Urdu, Roman Urdu, Saraiki, and English', () => {
+test('buildSystemInstruction supports Urdu, Roman Urdu, Saraiki, English, and Creator mode', () => {
   assert.match(buildSystemInstruction('ur'), /Urdu/);
   assert.match(buildSystemInstruction('roman-ur'), /Roman Urdu/);
   assert.match(buildSystemInstruction('skr'), /Saraiki/);
   assert.match(buildSystemInstruction('en'), /English/);
   assert.match(buildSystemInstruction('auto'), /Har Insaan Ke Liye AI/);
+  const creator = buildSystemInstruction('ur', 'creator');
+  assert.match(creator, /Creator Studio Mode/);
+  assert.match(creator, /Urdu/);
 });
 
 test('normalizeAttachment validates PDFs, text files, and rejects unsupported types', () => {
@@ -54,6 +57,7 @@ test('GET /api/health returns service info without exposing secrets', async () =
     assert.equal(j.tagline, 'Har Insaan Ke Liye AI');
     assert.ok(Array.isArray(j.features.languages));
     assert.deepEqual(j.features.languages, ['en', 'roman-ur', 'ur', 'skr']);
+    assert.equal(j.features.creatorStudio, true);
     assert.equal(JSON.stringify(j).includes('AIza'), false);
   });
 });
@@ -69,7 +73,7 @@ test('OPTIONS /api/chat returns CORS preflight headers', async () => {
   });
 });
 
-test('POST /api/chat passes history and language and handles validation', async () => {
+test('POST /api/chat passes history, language, and mode and handles validation', async () => {
   let received = null;
   await withServer(async (messages, opts) => {
     received = { messages, opts };
@@ -87,6 +91,7 @@ test('POST /api/chat passes history and language and handles validation', async 
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         language: 'skr',
+        mode: 'creator',
         messages: [
           { role: 'user', content: 'Salam' },
           { role: 'bot', content: 'Wa Alaikum Assalam' },
@@ -98,6 +103,7 @@ test('POST /api/chat passes history and language and handles validation', async 
     const j = await good.json();
     assert.equal(j.provider, 'Gemini');
     assert.equal(received.opts.language, 'skr');
+    assert.equal(received.opts.mode, 'creator');
     assert.equal(received.messages.length, 3);
     assert.equal(received.messages[1].role, 'assistant');
   });
@@ -147,7 +153,7 @@ test('index.html has no v1 regressions and supports all required features', () =
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   assert.equal(html.includes("m.role==='user'||m.role==='assistant'"), false);
   assert.equal(html.includes("\\\\n\\\\nServer admin"), false);
-  for (const needle of ['roman-ur', 'اردو', 'سرائیکی', 'English', 'NoonariNative', 'pickDocument', 'startVoiceInput', 'speakText', 'data-theme']) {
+  for (const needle of ['roman-ur', 'اردو', 'سرائیکی', 'English', 'NoonariNative', 'pickDocument', 'startVoiceInput', 'speakText', 'data-theme', 'creatorModal', 'FREE_TOOLS', 'YouTube Create', 'Pexels', 'Pixabay']) {
     assert.ok(html.includes(needle), `Missing feature marker: ${needle}`);
   }
   const synced = fs.readFileSync(path.join(__dirname, '..', 'android', 'app', 'src', 'main', 'assets', 'index.html'), 'utf8');

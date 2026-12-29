@@ -74,9 +74,18 @@ const LANGUAGE_HINTS = {
   en: 'Preferred reply language: English. Keep it clear, concise, and helpful.',
 };
 
-function buildSystemInstruction(language) {
+const CREATOR_HINT = [
+  'Creator Studio Mode: You are helping a beginner or low-income creator make original YouTube, YouTube Shorts, TikTok, or Instagram Reels videos using only free phone-friendly tools.',
+  'Always provide practical, step-by-step output ready to copy and record (clear hook, scene-by-scene visual cues for free Pexels/Pixabay stock footage or free AI images, natural voiceover script, title/description/hashtags when relevant, and a respectful call-to-action).',
+  'Remind creators honestly that copied/repetitive mass-produced AI videos can lose monetization, so encourage adding their own voice, local insight, or original editing. Never guarantee income or fake earnings.',
+].join(' ');
+
+function buildSystemInstruction(language, mode) {
+  const parts = [BASE_SYSTEM];
+  if (mode === 'creator') parts.push(CREATOR_HINT);
   const hint = language && LANGUAGE_HINTS[language];
-  return hint ? `${BASE_SYSTEM}\n\n${hint}` : BASE_SYSTEM;
+  if (hint) parts.push(hint);
+  return parts.join('\n\n');
 }
 
 const buckets = new Map();
@@ -328,8 +337,8 @@ function canFallback(e) {
   return !e.status || e.status === 429 || e.status >= 500;
 }
 
-async function answer(messages, { language = 'auto', attachment = null } = {}) {
-  const systemText = buildSystemInstruction(language);
+async function answer(messages, { language = 'auto', attachment = null, mode = '' } = {}) {
+  const systemText = buildSystemInstruction(language, mode);
   const textMessages = buildTextOnlyMessages(messages, attachment);
   const binaryDoc = isBinaryMultimodal(attachment);
   const providers = [];
@@ -432,7 +441,7 @@ function createServer({ answerFn = answer } = {}) {
         ok: true,
         service: 'Noonari AI',
         tagline: 'Har Insaan Ke Liye AI',
-        version: '2.1.0',
+        version: '2.2.0',
         providers: {
           gemini: Boolean(GEMINI_KEY),
           groq: Boolean(GROQ_KEY),
@@ -445,6 +454,7 @@ function createServer({ answerFn = answer } = {}) {
           pdf: Boolean(GEMINI_KEY),
           vision: Boolean(GEMINI_KEY),
           documents: true,
+          creatorStudio: true,
         },
       });
     }
@@ -481,7 +491,8 @@ function createServer({ answerFn = answer } = {}) {
           return send(req, res, 413, { error: 'Message bohat lamba hai. Thoda chhota karein.' });
         }
         const language = typeof body.language === 'string' ? body.language : 'auto';
-        const out = await answerFn(messages, { language, attachment });
+        const mode = body.mode === 'creator' ? 'creator' : '';
+        const out = await answerFn(messages, { language, attachment, mode });
         return send(req, res, 200, out);
       } catch (e) {
         const status = e.status || 502;

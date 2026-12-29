@@ -1,8 +1,10 @@
-NOONARI AI — BUILD 2.1 (ANDROID 7.0–17 APK + SECURE BACKEND + PWA)
-==================================================================
+NOONARI AI — BUILD 2.2 (ANDROID 7.0–17 APK + FREE CREATOR STUDIO + SECURE BACKEND)
+===================================================================================
 Tagline: Har Insaan Ke Liye AI
 
-WHAT IS NEW IN BUILD 2.1
+WHAT IS NEW IN BUILD 2.2
+- Free Creator Studio (YouTube Automation, Shorts, TikTok, Reels): 8 one-tap AI video generators + 17 verified free apps/websites directory with honest limit notes and share button
+- Default language for fresh installs set to Urdu (اردو), with Saraiki, Roman Urdu, and English switcher
 - Native Android app (Android 7.0 / API 24 se Android 16 & Android 17 / API 37 tak)
 - Predictive Back support (Android 16 & 17), mandatory edge-to-edge insets, adaptive large screens, aur background-audio cleanup
 - 4 Zabanain: Urdu (اردو), Roman Urdu, Saraiki (سرائیکی), aur English (RTL support ke sath)

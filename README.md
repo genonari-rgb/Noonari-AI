@@ -11,6 +11,7 @@ Noonari AI is a complete Android AI chatbot app (**Android 7.0+**) paired with a
 - **Gemini AI + Optional Fallback**: Uses `gemini-3.8-flash` on the server by default, preserving optional Groq (`openai/gpt-oss-20b`) and OpenRouter (`openrouter/free`) fallback.
 - **Voice Input & Hands-Free Voice Chat**: Native Android `SpeechRecognizer` (with system dialog fallback) and `TextToSpeech` voice reply loop.
 - **PDF & Document Assistance**: Pick PDFs, TXT, MD, CSV, JSON, HTML, and images (JPG/PNG/WEBP) using Android's Storage Access Framework (`PdfRenderer` page count + image compression + Gemini multimodal PDF/vision understanding).
+- **Free Creator Studio (YouTube Automation & TikTok)**: Built-in 1-tap AI generators (scripts, SEO titles/hashtags, thumbnail & image prompts, viral hooks, voiceover scripts, 30-day growth plans) plus a searchable directory of 17 genuinely free video editing, AI image/video, stock footage, music, audio cleanup, and trend tools with honest free-tier/limit notes.
 - **Chat History**: Multiple saved conversations stored locally on the device, with search, New Chat, Delete, Clear, and Share/Export.
 - **Dark / Light / Auto Themes**: Synced to Android status and navigation bars.
 - **Security First**: API keys **never** live inside the Android APK or browser JS. Every AI call goes through `server.js` over HTTPS.
