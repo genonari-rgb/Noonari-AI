@@ -1,5 +1,6 @@
 // Noonari AI secure API gateway — Node.js 20+, zero npm dependencies
 const http = require('node:http');
+const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -33,12 +34,75 @@ const ROOT = __dirname;
 const PORT = Number(process.env.PORT || 3000);
 const HOST = process.env.HOST || '0.0.0.0';
 const GEMINI_KEY = process.env.GEMINI_API_KEY || '';
-const GROQ_KEY = process.env.GROQ_API_KEY || '';
-const OPENROUTER_KEY = process.env.OPENROUTER_API_KEY || '';
 const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
-const GROQ_MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-20b';
-const OR_MODEL = process.env.OPENROUTER_MODEL || 'openrouter/free';
 const APP_URL = process.env.APP_URL || 'https://noonari.app';
+
+// Official providers with a free tier and an OpenAI-compatible API, in fallback order (fastest first).
+// A provider is used only when its key (and account ID, for Cloudflare) is set.
+const CF_ACCOUNT_ID = process.env.CLOUDFLARE_ACCOUNT_ID || '';
+const COMPATIBLE_PROVIDERS = [
+  {
+    id: 'groq',
+    name: 'Groq',
+    key: process.env.GROQ_API_KEY,
+    url: 'https://api.groq.com/openai/v1/chat/completions',
+    model: process.env.GROQ_MODEL || 'openai/gpt-oss-20b',
+  },
+  {
+    id: 'cloudflare',
+    name: 'Cloudflare',
+    key: CF_ACCOUNT_ID && process.env.CLOUDFLARE_API_TOKEN,
+    url: `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(CF_ACCOUNT_ID)}/ai/v1/chat/completions`,
+    model: process.env.CLOUDFLARE_MODEL || '@cf/openai/gpt-oss-20b',
+  },
+  {
+    id: 'zai',
+    name: 'Z.ai',
+    key: process.env.ZAI_API_KEY,
+    url: 'https://api.z.ai/api/paas/v4/chat/completions',
+    model: process.env.ZAI_MODEL || 'glm-4.7-flash',
+    body: { thinking: { type: 'disabled' } },
+  },
+  {
+    id: 'openrouter',
+    name: 'OpenRouter',
+    key: process.env.OPENROUTER_API_KEY,
+    url: 'https://openrouter.ai/api/v1/chat/completions',
+    model: process.env.OPENROUTER_MODEL || 'openrouter/free',
+    headers: { 'HTTP-Referer': APP_URL, 'X-Title': 'Noonari AI' },
+  },
+  {
+    id: 'nvidia',
+    name: 'NVIDIA',
+    key: process.env.NVIDIA_API_KEY,
+    url: 'https://integrate.api.nvidia.com/v1/chat/completions',
+    model: process.env.NVIDIA_MODEL || 'nvidia/nemotron-3.5-lightning-30b-a3b',
+  },
+  {
+    id: 'cohere',
+    name: 'Cohere',
+    key: process.env.COHERE_API_KEY,
+    url: 'https://api.cohere.ai/compatibility/v1/chat/completions',
+    model: process.env.COHERE_MODEL || 'command-a-03-2025',
+  },
+  {
+    id: 'huggingface',
+    name: 'Hugging Face',
+    key: process.env.HF_TOKEN,
+    url: 'https://router.huggingface.co/v1/chat/completions',
+    model: process.env.HF_MODEL || 'openai/gpt-oss-20b',
+  },
+];
+const PROVIDER_TIMEOUT_MS = 25000;
+const TOTAL_TIMEOUT_MS = 55000;
+
+function configuredProviders() {
+  return {
+    gemini: Boolean(GEMINI_KEY),
+    ...Object.fromEntries(COMPATIBLE_PROVIDERS.map((p) => [p.id, Boolean(p.key)])),
+  };
+}
+
 const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || '*').split(',').map((s) => s.trim()).filter(Boolean);
 const TRUST_PROXY = process.env.TRUST_PROXY === 'true';
 const APP_ACCESS_TOKEN = process.env.APP_ACCESS_TOKEN || '';
@@ -111,6 +175,10 @@ function rateLimit(ip, max = RATE_LIMIT_MAX) {
 
 function getClientIp(req) {
   if (TRUST_PROXY) {
+    // Railway sets X-Real-IP itself; the first X-Forwarded-For entry can be forged by the caller.
+    if (process.env.RAILWAY_ENVIRONMENT_ID && req.headers['x-real-ip']) {
+      return String(req.headers['x-real-ip']).trim();
+    }
     const fwd = req.headers['x-forwarded-for'];
     if (typeof fwd === 'string' && fwd.trim()) {
       return fwd.split(',')[0].trim();
@@ -151,7 +219,9 @@ function checkAppToken(req) {
   if (!APP_ACCESS_TOKEN) return true;
   const auth = req.headers.authorization || '';
   const token = auth.startsWith('Bearer ') ? auth.slice(7).trim() : (req.headers['x-noonari-token'] || '');
-  return token === APP_ACCESS_TOKEN;
+  const given = Buffer.from(String(token));
+  const expected = Buffer.from(APP_ACCESS_TOKEN);
+  return given.length === expected.length && crypto.timingSafeEqual(given, expected);
 }
 
 function readBody(req, maxBytes = MAX_DOC_BODY_BYTES) {
@@ -195,9 +265,9 @@ function readBody(req, maxBytes = MAX_DOC_BODY_BYTES) {
   });
 }
 
-async function fetchJson(url, opts) {
+async function fetchJson(url, opts, timeoutMs = PROVIDER_TIMEOUT_MS) {
   const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), 55000);
+  const timer = setTimeout(() => ctl.abort(), timeoutMs);
   try {
     const r = await fetch(url, { ...opts, signal: ctl.signal });
     const raw = await r.text();
@@ -267,7 +337,7 @@ function buildTextOnlyMessages(messages, attachment) {
   return copy;
 }
 
-async function callGemini(messages, systemText, attachment) {
+async function callGemini(messages, systemText, attachment, timeoutMs) {
   const contents = messages.map((m) => ({
     role: m.role === 'assistant' ? 'model' : 'user',
     parts: [{ text: String(m.content || '').slice(0, 12000) }],
@@ -310,31 +380,62 @@ async function callGemini(messages, systemText, attachment) {
           maxOutputTokens: 2048,
         },
       }),
-    }
+    },
+    timeoutMs
   );
   return j.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('').trim();
 }
 
-async function callCompatible(url, key, model, messages, systemText, extra = {}) {
-  const j = await fetchJson(url, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${key}`,
-      ...extra,
+async function callCompatible(provider, messages, systemText, timeoutMs) {
+  const j = await fetchJson(
+    provider.url,
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${provider.key}`,
+        ...provider.headers,
+      },
+      body: JSON.stringify({
+        model: provider.model,
+        messages: [{ role: 'system', content: systemText }, ...messages],
+        temperature: 0.7,
+        max_tokens: 1800,
+        ...provider.body,
+      }),
     },
-    body: JSON.stringify({
-      model,
-      messages: [{ role: 'system', content: systemText }, ...messages],
-      temperature: 0.7,
-      max_tokens: 1800,
-    }),
-  });
+    timeoutMs
+  );
   return j.choices?.[0]?.message?.content?.trim();
 }
 
-function canFallback(e) {
-  return !e.status || e.status === 429 || e.status >= 500;
+// Try each provider until one replies. Any failure (bad key, retired model, quota, outage)
+// moves on to the next; upstream error text is logged, never sent to the client.
+async function tryProviders(providers, totalMs = TOTAL_TIMEOUT_MS) {
+  const deadline = Date.now() + totalMs;
+  let allRateLimited = true;
+  for (const [name, fn] of providers) {
+    const left = deadline - Date.now();
+    if (left <= 0) {
+      allRateLimited = false;
+      break;
+    }
+    try {
+      const reply = await fn(Math.min(left, PROVIDER_TIMEOUT_MS));
+      if (reply) return { reply, provider: name };
+      allRateLimited = false;
+    } catch (e) {
+      if (e.status !== 429) allRateLimited = false;
+      console.warn(`[provider] ${name} failed: ${e.status || e.name} ${String(e.message).slice(0, 200)}`);
+    }
+  }
+  const err = new Error(
+    allRateLimited
+      ? 'Free AI limit filhaal poori ho gayi hai. Thori der baad koshish karein.'
+      : 'Tamam configured AI providers filhaal unavailable hain.'
+  );
+  err.status = allRateLimited ? 429 : 502;
+  throw err;
 }
 
 async function answer(messages, { language = 'auto', attachment = null, mode = '' } = {}) {
@@ -344,29 +445,12 @@ async function answer(messages, { language = 'auto', attachment = null, mode = '
   const providers = [];
 
   if (GEMINI_KEY) {
-    providers.push(['Gemini', () => callGemini(messages, systemText, attachment)]);
+    providers.push(['Gemini', (ms) => callGemini(messages, systemText, attachment, ms)]);
   }
   // Only route binary PDFs/images to text-only fallback providers when extracted text is also present
   if (!binaryDoc || attachment?.text) {
-    if (GROQ_KEY) {
-      providers.push([
-        'Groq',
-        () => callCompatible('https://api.groq.com/openai/v1/chat/completions', GROQ_KEY, GROQ_MODEL, textMessages, systemText),
-      ]);
-    }
-    if (OPENROUTER_KEY) {
-      providers.push([
-        'OpenRouter',
-        () =>
-          callCompatible(
-            'https://openrouter.ai/api/v1/chat/completions',
-            OPENROUTER_KEY,
-            OR_MODEL,
-            textMessages,
-            systemText,
-            { 'HTTP-Referer': APP_URL, 'X-Title': 'Noonari AI' }
-          ),
-      ]);
+    for (const p of COMPATIBLE_PROVIDERS) {
+      if (p.key) providers.push([p.name, (ms) => callCompatible(p, textMessages, systemText, ms)]);
     }
   }
 
@@ -381,23 +465,7 @@ async function answer(messages, { language = 'auto', attachment = null, mode = '
     throw err;
   }
 
-  let last;
-  for (const [name, fn] of providers) {
-    try {
-      const reply = await fn();
-      if (reply) return { reply, provider: name };
-    } catch (e) {
-      last = e;
-      if (!canFallback(e)) {
-        const err = new Error(`${name}: ${e.message}`);
-        err.status = e.status || 502;
-        throw err;
-      }
-    }
-  }
-  const err = new Error(last?.message || 'Tamam configured AI providers filhaal unavailable hain.');
-  err.status = last?.status === 429 ? 429 : 502;
-  throw err;
+  return tryProviders(providers);
 }
 
 const MIME_TYPES = {
@@ -442,12 +510,8 @@ function createServer({ answerFn = answer } = {}) {
         service: 'Noonari AI',
         tagline: 'Har Insaan Ke Liye AI',
         version: '2.2.0',
-        providers: {
-          gemini: Boolean(GEMINI_KEY),
-          groq: Boolean(GROQ_KEY),
-          openrouter: Boolean(OPENROUTER_KEY),
-        },
-        anyProviderConfigured: Boolean(GEMINI_KEY || GROQ_KEY || OPENROUTER_KEY),
+        providers: configuredProviders(),
+        anyProviderConfigured: Object.values(configuredProviders()).some(Boolean),
         authRequired: Boolean(APP_ACCESS_TOKEN),
         features: {
           languages: ['en', 'roman-ur', 'ur', 'skr'],
@@ -558,4 +622,4 @@ if (require.main === module) {
   process.on('SIGINT', shutdown);
 }
 
-module.exports = { createServer, buildSystemInstruction, normalizeAttachment, answer };
+module.exports = { createServer, buildSystemInstruction, normalizeAttachment, answer, tryProviders, getClientIp };

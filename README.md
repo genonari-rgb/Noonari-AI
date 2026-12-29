@@ -8,7 +8,7 @@ Noonari AI is a complete Android AI chatbot app (**Android 7.0+**) paired with a
 
 - **4 Languages with RTL Support**: Urdu (`اردو`), Roman Urdu, Saraiki (`سرائیکی`), and English — with automatic right-to-left layout and Nastaliq-friendly typography.
 - **Android 7.0 to Android 17 Compatible**: Native lightweight Android shell (`minSdk 24`, `compileSdk 37`, `targetSdk 37`) with Predictive Back (`OnBackInvokedCallback`), edge-to-edge safe insets, adaptive large-screen layouts, and Android 17 background-audio/security compliance.
-- **Gemini AI + Optional Fallback**: Uses `gemini-3.8-flash` on the server by default, preserving optional Groq (`openai/gpt-oss-20b`) and OpenRouter (`openrouter/free`) fallback.
+- **Gemini AI + Optional Fallback**: Uses `gemini-3.8-flash` on the server by default, with automatic fallback to any other free-tier provider you add a key for: Groq, Cloudflare Workers AI, Z.ai, OpenRouter, NVIDIA, Cohere and Hugging Face (see `.env.example`). Free tiers have limits, and some (including Gemini's) may use prompts to improve their products.
 - **Voice Input & Hands-Free Voice Chat**: Native Android `SpeechRecognizer` (with system dialog fallback) and `TextToSpeech` voice reply loop.
 - **PDF & Document Assistance**: Pick PDFs, TXT, MD, CSV, JSON, HTML, and images (JPG/PNG/WEBP) using Android's Storage Access Framework (`PdfRenderer` page count + image compression + Gemini multimodal PDF/vision understanding).
 - **Free Creator Studio (YouTube Automation & TikTok)**: Built-in 1-tap AI generators (scripts, SEO titles/hashtags, thumbnail & image prompts, viral hooks, voiceover scripts, 30-day growth plans) plus a searchable directory of 17 genuinely free video editing, AI image/video, stock footage, music, audio cleanup, and trend tools with honest free-tier/limit notes.
@@ -91,7 +91,7 @@ gradle assembleRelease    # Release APK (uses NOONARI_KEYSTORE_* env vars)
 
 ## Security Checklist
 
-- Never hardcode Gemini, Groq, or OpenRouter API keys in `index.html`, `android/`, or GitHub commits.
+- Never hardcode AI provider API keys in `index.html`, `android/`, or GitHub commits.
 - Always use HTTPS for the backend URL.
 - Optionally set `APP_ACCESS_TOKEN` on the server if you want private access control.
 - For high-traffic public launch, add account authentication, persistent rate limiting (e.g., Redis/Cloudflare), abuse reporting, and a privacy policy.

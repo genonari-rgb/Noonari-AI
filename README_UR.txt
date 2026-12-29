@@ -39,7 +39,7 @@ SIRF ANDROID PHONE PAR SETUP (ASAAAN STEPS)
 
 FILES
 - index.html: Mobile UI (PWA + Android app dono ke liye)
-- server.js: Zero-dependency secure backend API gateway (Gemini -> Groq -> OpenRouter)
+- server.js: Zero-dependency secure backend API gateway (Gemini -> Groq -> Cloudflare -> Z.ai -> OpenRouter -> NVIDIA -> Cohere -> Hugging Face)
 - .env.example: Environment variables template (no secrets)
 - android/: Native Android Java project (minSdk 24, targetSdk 35)
 - scripts/sync-web-assets.js: Web files ko Android assets mein copy karne ka script
